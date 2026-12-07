@@ -1,0 +1,846 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Blender Путь">
+<meta name="theme-color" content="#394238">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAALm0lEQVR42u2d2XMU1xWHz126Z6TSYiGJGe1oRhgsyYaAWEQ52K44jp0Y+y2pSqri/JdJ5S02KSe2Aw4GLNmyEAg0mn3RzPR2u08eGo8FSFhAxPRyfq+qmip1fd3n63v7nsOW3jwLFMpe4XQJKAQHheCgEBwUgoNCcFAIDgrBQSE4KAQHheCgUAgOCsFBITgoBAeF4KAQHBSCg0JwUAgOCsFBoRAcFIKDQnBQCA4KwUEhOCgEB4XgoBAcEb4WnHFOF4TgeDSMM2BgtE2jZSACIUJwAAAwxjjnlmE5lnPu7aW3PrwMgEbbYJwxxmJ+cWSs7wzBHctxbCe7kFl+dzk7PwvATpx+9fO//+vmV7cY54mEjoiIGNM7J56dfTjnruuabTM1mbr47oXXzy1ywU3DBAA9oXPO1r/d+OyvV+9+fzeRTEgpPc8jOOKhFwhGy+gb7Fu6fPbs5TN9g31GywAExhkAICIgJHuTtmXf+ur21b/9s1Ks9vQmOedxQ0SMT4/HTS8Q8dTFN373xw8Wzy2gh7Zlc847hsEYY4w5tsMYm8pOvfaLk5qubW1smYap6RoDRnBEUC+UrSzDyszPfvCH95d/fVFP6mbb9FHYkyQAsG1bT+hzC3Nzi3O2aefu5TwPNU1SWYm4XuyHxWPxhTSeIhJlODhn+FS9OHjiKSLRLCuMMcaZ1bYQnqYXz/aD8RORqMHhW6djO8pRmfnM+79/72f14pl+PFYiEqmywjlXStmWnZ5MX3pveWFpHgBNw3pxLOIpIhGBw6/9pmEODA0sXT57/u1z/tPi4cLG4STyIhL6suLrhdk2hRCnLr7x0Z+vnDx9wnGUYzvPpxckIlGAY5deuNn52Q//9NsL75znglvm/7+OxFNEwlpWHtWLiwtLC+h5lmW/TCwiLyLhg2NfvWAQhE32KIlImMpKF/UiniISDjgCohdxE5EQlJUA6kVMRCTQcHDOPA9Nwxoc6j/zyzMX3jkfKL2IvIgEtKz4TwXLtLjgS5fPfPTJlVdff1WpYOlF5EUkcHB09MJV7vHFuY//8vHpS6c445ZlhaKORElEglVWfL1wLCc9lXrryltzC1lEtEOiF9ETkaDA4euFZVj9r/Rfem/59KVTmq5ZptW54aKX4ItI98vKbr04e/nMx59cybw2qxzlOIpH+vBI8EWkm3DspxfRqyMhFZGulZWY6EWoRaQ7cCCiZVgDQwOXfrN8ejn6evFiIlJJ9iS7cmW6Awfn/PSlUxd+db5vsM82bfTw8D7JCWM8z+OcJ3uSjVrj2mfXv/zHV67rscgfpGaMKaVGJ47OLy309CaVrRARCIwnbh5ENA0z2ZNYenspM59xLOfl3z9dUB4GAAhff/5Nb1/PiTfmRsdGENFVLtWUTmURQgBAs9HMbxU8RMYYAMbmlD0DPaG3Gq1rV/87OjZyfDE7MNTvuq7nenFGBBE550II0zAL26Vmo4kIPb1JiFsLBkQUUjDGirlSuVCdyozPnjyW7EkoR+HDeyVeWDDGpJSO4xRyxWqlhh5yztHDmPbn8PteSE0i4sZ397Y385mTxyYzE0IK5agYvbwgCCnQxWq5ViqUbcsWQnDBut4WRAbi5Q1A0zXHVrevr97f2Dq+mI2JiHT0otVoFfPldqvNOZdSBqRhjAzQc5UzTWjN+k8iMjjUr5TreREUkU4dMQ2zXKjUaw0A9iMWSG2f9hURACjmSpVideb41HR2qqc34URJRBCAgZRSKVXIFSulqut6QvDOQxSoJ9hBRGTt1vrW3e25+dn0dErTNMd2wi4ifh1BxFq5Vi5WTNMSQkgpgtl2TAZ3FRlAT+i2Zd/44tb9ja25+cxw6kh4RaTzmtrcaZUL5eZOa5deIHUTfM7CrCf0Wrnx5afXxqfHMidnBl4JmYh09MIyrXKxUq82EDHgWISm1SQiSikAxNbdXGGrGDoRkVK4rlfMlyrFqlJKCME4C0X7ShmWm89/3Q2RiCAiF5wBq1cbpULFNEwhhP/AAKQmtS9NRDx0lRucfd2OXrRb7WK+3NppAUAo6kjoOxg/KiLXx6dT2flM/2CfchzP63KVQQTGwF/hLeSK1XLNf34AQhjbIMvwvhNKKQBg6+52KV+ZmZuazk4menTb6maVEYKjh9VitVSoOI4Sgvub70C9z7slIq7yVm+s5TbzsydmxmfSnDHHUQxe3ie6iCgEB2DNRrOwXTINk3Pur16Eum+6jMQ6NCSServZvvHFrdy97dkTM6PpYdf1XPfQV0Se3GQPqV5EeWqCX9qFEKV8pVKojs+MzZ6YHhjqd+zDEpHdm+ylfLlSqvrf9gVwFZxGagAgIDz8nH9z/UEhVzw8EcG9Ntn9dXEAmrcS9NddzVXubhFhjClHvTgffh3hnO21yY40jCc0r7s/icjd3Nxi9sjokHLUc6+7714FL+bLjUBushMczy4ihUrt08bYVCo7P9vb1+vYzrOtu+/aZC9ulyqlqlJKSBHS1QuC4zER0RDx3vqD4nZpOjs1c3xK0w+67v74JrthCfnjKjjQjLfIiIiuObZa/WYtt5nPnDw2Pp1G9NT+HwDsvcmuyfhMfZNx+8Jb17VWo3Xj3zcfbGzNLWT2FJGOXti2XcqXa9U6IERbL2g65CNfIpa2y7VyfU8R6WyyV0s1x3GEEMAhhjMiZUwPK//4AcBuEZGa9E9VdTbZO6+pgDRXNn6I7BaR7Pzs4NBAIVdoNdtRWgUnOF5URJr15s0vb09kxkK9yQ40rvxwPgCQ/va6v4BBITgerzIA9MAgOCgEB4XgoBAcFIKDQnBQCA4KwUEhOCgEB4VCcFAIDgrBQSE4KAQHheCgEBwUgoNCcFAIDgrBQaEQHBSCg0JwUKIKBx0dOmDzme41/+8OHOghl5wxRsfLfuYqCa7pmuu6EIeD1IgopCxuFVzXTU+P+23/Yjgr9EDHu3t0o2msXF25c/uOntBf/hhR2a1/vnA/XytWU9NjI+lRIYWnXACgueWdyRCO49y5fWfl+kqz3tR0rSs3T9daMEhNKqU21+6Wt4vjxyYHhwcB4SU0pA54HZG6ZMC2N7dX/rNSzBU1TUv0JLo1elh2fbiV0TJ+uPn94PDg+LHJ3r5ez/MiOSv0IBKm6VqtXPvu6+821zYZY4meBCJ2cSi1DEKrUACol2s7tcZIejQ1PaYn9PiIyG69WL22unZzTdlKS2g+MRD3zj4IACCkRMT8/Xw1NiKyp17oCV1LaAF5iZNBGycbExF5il7QROr4ikgw9SI0DeP2EZGEq8I9tDzIehGqboJPiMjoxNGjEykppasUAECoEAm+XoRyInVHRB6s368WKunpsaGjw4AYIhEJhV6EeCI1Y0xq0mgbd779obxdGjs20TfY77lBH1oeIr0Id5PaXQOe683GztDR4bHp8URPMpgiEjq9CH8HYwQE9LtOl7YKjXI9gCISUr2IzkRqAJCaFkARCa9eRG0idaBEJOx6EcHG+EEQkWjoRUSnJjxVRPAw59pHSS8iPpF6bxEBcJU6lInU0dKL6M9beVJEUlPpgSOveJ7rj2AivYj7MJ7dIrJTaxxJjaSm0r19vcp5URGJsF7EaVLTTyICpVyhXq6OTqRGx1OarrmO8xwiEnm9iONEal9EPA8frN+vFiupyfSR1Ahn7JlEJA56EdMZb51ZkFbb2lhZrxQq6QOLSHz0ItYDABGRcSaFtlOtNw8gInHTC5oO+fBIFcKTIqIemfGGsdMLgmNfERlOjfh/Qg81XYuhXhAcTxOR1GR6aHRIT+o7tZ3V66tx0wuC42ki0qjW01Nj9XI1nnqxZ9jSm2ch9vHP+7vK9TzPP5hKx/9pXPnjH6s+NA8ig+DYbyg1BajtE4XgoBAcFIKDQnBQCA4KwUEhOCgEB4XgoBAcFArBQSE4KAQHheCgEBwUgoNCcFAIDgrBQSE4KBSCg0JwUAgOCsFBITgoBAeF4KAQHJRo5n/quzviEXFaDwAAAABJRU5ErkJggg==">
+<title>Blender Путь</title>
+<style>
+:root{--bg1:#646b63;--bg2:#343c33;--card:#202421;--card2:#2c312d;--acc:#a3c2a0;--mid:#627563;--ink:#f1efe9;--mute:#b9beb5;--on:#1d2a1d;--warn:#e0aa4a;--line:#ffffff1f}
+[data-theme=bordo]{--bg1:#6e4048;--bg2:#33161d;--card:#220f14;--card2:#351a21;--acc:#e4aab2;--mid:#87404e;--on:#3a0e18;--mute:#cfb4b8}
+[data-theme=ocean]{--bg1:#4f6572;--bg2:#1f2f3a;--card:#14212a;--card2:#213440;--acc:#9fc9de;--mid:#456b80;--on:#0d2532;--mute:#b3c2ca}
+[data-theme=plum]{--bg1:#645a73;--bg2:#2e263a;--card:#1d1826;--card2:#2d2539;--acc:#c6b2e4;--mid:#6a578a;--on:#23163a;--mute:#bfb7cb}
+[data-theme=clay]{--bg1:#7a6254;--bg2:#3a2a22;--card:#261b16;--card2:#3a2a22;--acc:#e6b99a;--mid:#8f5f45;--on:#35190a;--mute:#cfbcb0}
+[data-theme=graphite]{--bg1:#55575b;--bg2:#232427;--card:#17181a;--card2:#27282c;--acc:#d9d6cf;--mid:#5c5e64;--on:#1a1b1d;--mute:#b4b4b6}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;background:var(--bg2)}
+body{font-family:"Avenir Next",Avenir,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);min-height:100vh;line-height:1.5;font-size:15px}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(200deg,var(--bg1),var(--bg2) 58%)}
+button,input,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;touch-action:manipulation}
+a{color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#app{max-width:680px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 18px) 16px calc(env(safe-area-inset-bottom) + 108px)}
+h1,h2,h3,.disp{font-family:Futura,"Avenir Next",Avenir,-apple-system,sans-serif;font-weight:500;line-height:1.2}
+h1{font-size:30px}
+h2{font-size:15px;text-transform:uppercase;letter-spacing:.12em;margin:28px 0 12px}
+h3{font-size:18px}
+.mute{color:var(--mute)}.sm{font-size:13px}.xs{font-size:11.5px}.acc{color:var(--acc)}
+.row{display:flex;align-items:center;gap:12px}.sp{justify-content:space-between}.grow{flex:1;min-width:0}
+.card{background:var(--card);border-radius:22px;padding:16px;margin-bottom:12px}
+.soft{background:var(--card2)}
+.tap{display:block;width:100%;text-align:left;transition:transform .25s cubic-bezier(.2,.8,.2,1),background .25s}
+.tap.row{display:flex}
+.tap:active{transform:scale(.975)}
+.view>*{animation:rise .5s cubic-bezier(.2,.8,.2,1) backwards}
+.view>*:nth-child(2){animation-delay:.05s}.view>*:nth-child(3){animation-delay:.1s}.view>*:nth-child(4){animation-delay:.15s}.view>*:nth-child(5){animation-delay:.2s}.view>*:nth-child(n+6){animation-delay:.24s}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;border-radius:26px;border:1px solid var(--line);text-align:center;text-decoration:none;padding:12px 18px;color:var(--ink);transition:transform .2s,background .3s,opacity .3s}
+.btn:active{transform:scale(.97)}
+.btn.fill{background:var(--acc);color:var(--on);border-color:transparent;font-weight:600}
+.btn.mid{background:var(--mid)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;margin:0 -16px;padding-inline:16px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:9px 14px;border-radius:12px;background:var(--card2);font-size:13px;min-height:38px;transition:background .25s,color .25s}
+.chip.on{background:var(--acc);color:var(--on);font-weight:600}
+.tag{display:inline-block;padding:4px 10px;border-radius:9px;background:var(--mid);font-size:11.5px}
+.tag.line{background:none;border:1px solid var(--line)}
+.tag.warn{background:none;border:1px solid var(--warn);color:var(--warn)}
+.bar{height:6px;border-radius:6px;background:#ffffff1a;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:6px;width:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.ring{position:relative;flex:none}.ring svg{transform:rotate(-90deg);display:block}
+.ring circle{fill:none;stroke-width:6;stroke-linecap:round}
+.ring .val{stroke:var(--acc);transition:stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-weight:500}
+.hero{display:flex;padding:0;overflow:hidden;min-height:210px}
+.hero .art{width:40%;flex:none;background:radial-gradient(circle at 40% 35%,var(--mid),var(--card) 80%);display:grid;place-items:center;color:var(--acc)}
+.hero .body{padding:16px;flex:1;min-width:0}
+.art svg{width:76%;height:auto}
+.float{animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-7px)}}
+.thumb{width:64px;height:64px;border-radius:14px;flex:none;background:radial-gradient(circle at 35% 30%,var(--mid),var(--card));display:grid;place-items:center;color:var(--acc)}
+.thumb svg{width:70%;height:auto}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);text-align:center}
+.stats>div+div{border-left:1px solid var(--line)}
+.dot{width:46px;height:46px;border-radius:50%;background:var(--mid);display:grid;place-items:center;margin:0 auto 6px}
+svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.round{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;flex:none;background:var(--card)}
+.num{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:none;border:1px solid var(--line);font-size:13px}
+.num.done{background:var(--acc);color:var(--on);border-color:transparent}
+.num.part{border-color:var(--acc);color:var(--acc)}
+nav{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 10px);max-width:520px;margin:0 auto;background:var(--card);border-radius:24px;display:grid;grid-template-columns:repeat(5,1fr);padding:8px;box-shadow:0 12px 32px #0006;z-index:5}
+nav .pill{position:absolute;top:8px;bottom:8px;left:8px;width:calc((100% - 16px)/5);border-radius:18px;background:var(--card2);transition:transform .45s cubic-bezier(.3,1.25,.4,1)}
+nav button{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;padding:7px 0;color:var(--mute);transition:color .3s}
+nav button.on{color:var(--acc)}
+.search{width:100%;background:var(--card);border:1px solid transparent;border-radius:26px;padding:13px 20px;font-size:16px;margin-bottom:12px;outline:0;transition:border-color .25s}
+.search:focus,textarea:focus{border-color:var(--mid)}
+textarea{width:100%;min-height:110px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;font-size:16px;outline:0;resize:vertical}
+kbd{font:600 12px ui-monospace,Menlo,monospace;background:var(--card2);border:1px solid var(--line);border-bottom-width:3px;border-radius:7px;padding:3px 7px;white-space:nowrap;color:var(--ink)}
+.krow{display:grid;grid-template-columns:minmax(0,46%) 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.krow:last-child{border:0}.krow kbd{white-space:normal;justify-self:start}
+.row>details+.star{margin-top:6px}
+.star{flex:none;width:36px;height:36px;font-size:18px;color:var(--mute)}.star.on{color:var(--warn)}
+details{border-bottom:1px solid var(--line)}details:last-child{border:0}
+summary{list-style:none;cursor:pointer;padding:12px 0;display:flex;justify-content:space-between;gap:10px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--acc);font-size:20px;transition:transform .3s}
+details[open]>summary::after{transform:rotate(45deg)}
+details[open]>div{animation:rise .35s}
+details>div{padding-bottom:12px}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-radius:18px;padding:5px;gap:4px;position:sticky;top:calc(env(safe-area-inset-top) + 8px);z-index:4;box-shadow:0 8px 20px #0004;margin-bottom:14px}
+.seg button{padding:9px 2px;border-radius:14px;font-size:12.5px;transition:background .3s,color .3s}
+.seg button.on{background:var(--acc);color:var(--on);font-weight:600}
+ol.steps{list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:0 0 12px 38px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--mid);display:grid;place-items:center;font-size:12px}
+.check{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:10px 0;min-height:44px}
+.box{width:26px;height:26px;border-radius:8px;border:1.5px solid var(--mute);flex:none;display:grid;place-items:center;transition:background .25s,transform .3s cubic-bezier(.3,1.8,.4,1)}
+.on>.box{background:var(--acc);border-color:var(--acc);color:var(--on);transform:scale(1.08)}
+.box::after{content:"✓";opacity:0;font-weight:700}.on>.box::after{opacity:1}
+.vid{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:linear-gradient(135deg,var(--mid),var(--card));margin-bottom:8px}
+.vid img,.vid iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.play{position:absolute;inset:0;margin:auto;width:60px;height:60px;border-radius:50%;background:#000a;display:grid;place-items:center;font-size:22px;color:#fff;transition:transform .25s}
+.vid:active .play{transform:scale(.9)}
+.opt{width:100%;text-align:left;padding:13px 16px;border-radius:16px;border:1px solid var(--line);margin-top:8px;transition:background .3s,border-color .3s}
+.opt.ok{background:var(--mid);border-color:var(--acc)}.opt.no{border-color:var(--warn);animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid2 .card{margin:0}
+.badge{text-align:center}.badge .dot{width:56px;height:56px;font-size:24px}
+.badge.lock{opacity:.5}.badge.lock .dot{background:var(--card2);filter:grayscale(1)}
+.heat{display:grid;grid-template-columns:repeat(14,1fr);gap:4px}
+.heat i{aspect-ratio:1;border-radius:4px;background:#ffffff14}.heat i.on{background:var(--acc)}
+.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.sw{border-radius:18px;padding:12px 6px;background:var(--card);border:2px solid transparent;font-size:12.5px;text-align:center;transition:border-color .3s,transform .2s}
+.sw i{display:block;width:40px;height:40px;border-radius:50%;margin:0 auto 6px}
+.sw.on{border-color:var(--acc)}.sw:active{transform:scale(.95)}
+#toast{position:fixed;left:16px;right:16px;top:calc(env(safe-area-inset-top) + 12px);max-width:440px;margin:0 auto;background:var(--acc);color:var(--on);border-radius:18px;padding:13px 18px;font-weight:600;transform:translateY(-180%);transition:transform .5s cubic-bezier(.3,1.2,.4,1);z-index:9;visibility:hidden}
+#toast.show{transform:none;visibility:visible}
+@media(max-width:360px){.hero .art{display:none}.stats .xs{font-size:10px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav id="nav" aria-label="Разделы"></nav>
+<div id="toast" role="status"></div>
+<script>
+const BLOCKS=[
+{id:'b1',lvl:1,t:'Фундамент',d:'Закрепляем основы, чтобы руки работали сами',art:'cube'},
+{id:'b2',lvl:1,t:'Полигональное моделирование',d:'Все главные инструменты Edit Mode',art:'extrude'},
+{id:'b3',lvl:2,t:'Умное моделирование',d:'Модификаторы, булевы операции, кривые, интерьер',art:'array'},
+{id:'b4',lvl:2,t:'Материалы и текстуры',d:'UV, ноды, покраска и запекание',art:'sphere'},
+{id:'b5',lvl:2,t:'Свет, камера, рендер',d:'Превращаем модель в красивый кадр',art:'light'},
+{id:'b6',lvl:3,t:'Скульпт и персонажи',d:'Лепка, ретопология, волосы',art:'blob'},
+{id:'b7',lvl:3,t:'Анимация и видео',d:'Ключи, риг, 2D, монтаж',art:'motion'},
+{id:'b8',lvl:4,t:'Процедуры и симуляции',d:'Geometry Nodes, физика, дым и вода',art:'nodes'},
+{id:'b9',lvl:4,t:'Выпуск проектов',d:'Игры, 3D-печать, финальная работа',art:'flag'}];
+const LEVELS=['','Уровень 1 · База','Уровень 2 · Уверенность','Уровень 3 · Персонажи и движение','Уровень 4 · Мастерство'];
+const LESSONS=[];
+/* L(block,title,minutes,{why,how,tools,err,v,s,hw,check,plus,q}) */
+function L(b,t,min,o){o.id='l'+(LESSONS.length+1);o.b=b;o.t=t;o.min=min;LESSONS.push(o)}
+
+L('b1','Интерфейс и навигация',35,{
+why:'Всё в Blender происходит в областях (editors): 3D Viewport показывает сцену, Outliner хранит список объектов, Properties содержит настройки, Timeline отвечает за время. Любую область можно превратить в другую. Уверенная навигация нужна, чтобы смотреть на модель со всех сторон и не терять её.',
+how:['Вращайте вид средней кнопкой мыши, двигайте с Shift, приближайте колесом.','Выделите объект и нажмите Numpad . — камера вида сфокусируется на нём.','Виды спереди, справа и сверху: Numpad 1, 3, 7. Нет Numpad: клавиша ~ открывает круговое меню видов.','Потяните за угол области, чтобы разделить её. Ctrl+Space разворачивает область на весь экран.','Сохраните удобную раскладку: File → Defaults → Save Startup File.'],
+tools:[['Orbit / Pan / Zoom','Вращение, сдвиг, приближение','Осмотр сцены','СКМ · Shift+СКМ · колесо'],['Frame Selected','Показать выделенное','Вернуться к потерянному объекту','Numpad .'],['Local View','Изоляция объекта','Скрывает всё лишнее на время','Numpad /'],['Menu Search','Поиск команд','Найти любой инструмент по названию','F3'],['Workspaces','Рабочие пространства','Готовые раскладки: Modeling, Sculpting и другие','вкладки сверху']],
+err:['Горячая клавиша срабатывает в той области, над которой стоит курсор.','Вид «застрял» вдали: Home показывает всю сцену.'],
+v:[['kVcY7K-JA1Y','Blender 5 Complete Beginners Guide: интерфейс (Grant Abbitt)','EN']],
+hw:'Соберите своё рабочее пространство: большой 3D Viewport, UV Editor или Shader Editor сбоку, Outliner и Properties. Расставьте 5 примитивов и осмотрите каждый спереди, справа и сверху.',
+check:['Раскладка сохранена','Не пользовалась меню View для вращения вида','Нашла три команды через F3'],
+plus:'Пройдите «слепой тест»: спрячьте мышью объект далеко и найдите его за 3 секунды.',
+q:[['Как быстро приблизиться к выделенному объекту?',['Numpad .','Shift+A','Ctrl+J'],'Numpad . центрирует вид на выделении.']]});
+
+L('b1','Трансформации и точность',40,{
+why:'Move, Rotate и Scale — основа любого действия. Они одинаково работают с объектами, вершинами, костями, ключами анимации и UV. Если освоить ввод осей и чисел, модели получаются точными, а не «на глаз».',
+how:['G, R или S, затем движение мышью. ЛКМ подтверждает, ПКМ отменяет.','Добавьте ось: G X двигает только по X. Shift+Z — по всем, кроме Z.','Введите число: R Z 45 Enter, S 0.5 Enter.','Двойное нажатие оси (G X X) переключает на локальную ось объекта.','F9 открывает параметры последнего действия.','Ctrl+A → Scale применяет масштаб. Делайте это до Bevel, модификаторов и физики.'],
+tools:[['Move','Перемещение','Меняет положение','G'],['Rotate','Вращение','Поворачивает; R R — свободное вращение','R'],['Scale','Масштаб','Меняет размер','S'],['Apply','Применить трансформации','Делает текущий масштаб и поворот «нулевыми»','Ctrl+A'],['Clear','Сбросить трансформации','Возвращает положение, поворот, масштаб','Alt+G / R / S'],['Add','Добавить объект','Меню всех объектов','Shift+A']],
+err:['Неприменённый масштаб — причина кривой фаски и странной физики.','Настройки примитива доступны сразу после добавления (F9), потом пропадают.'],
+v:[['ejjzDpe9sJo','Move, Rotate, Scale: все способы','EN']],
+hw:'Постройте из примитивов стол и стул в реальных размерах: стол высотой 0,75 м, сиденье на 0,45 м. Только G, R, S с осями и числами.',
+check:['Размеры введены числами (проверила в панели N)','Ножки симметричны','У всех объектов применён Scale'],
+plus:'Соберите «башню равновесия» из 10 фигур с точными углами.',
+q:[['Что делает S Shift+Z 2?',['Увеличивает вдвое по X и Y','Увеличивает вдвое только по Z','Копирует объект'],'Shift+ось исключает эту ось.'],['Зачем нужен Ctrl+A → Scale?',['Чтобы инструменты считали размер правильно','Чтобы удалить объект','Чтобы сохранить файл'],'Масштаб становится равным 1, а форма не меняется.']]});
+
+L('b1','Origin, 3D Cursor, Pivot и привязки',40,{
+why:'Origin (оранжевая точка) — собственный центр объекта. 3D Cursor — метка, куда появляются новые объекты. Pivot Point задаёт, вокруг чего крутить и масштабировать. Snapping приклеивает предметы к вершинам, граням и сетке. Вместе они дают точную сборку без щелей.',
+how:['Shift+ПКМ ставит 3D Cursor. Shift+C возвращает его в центр.','Shift+S: курсор к выделению или выделение к курсору.','Object → Set Origin переносит центр объекта.','Точка (.) выбирает Pivot, запятая (,) — Transform Orientation.','Shift+Tab включает привязку. Удерживайте Ctrl во время G для временной привязки.'],
+tools:[['3D Cursor','3D-курсор','Точка добавления и вращения','Shift+ПКМ'],['Snap Menu','Меню привязки курсора','Быстрое выравнивание','Shift+S'],['Set Origin','Центр объекта','Точка поворота и масштаба','меню Object'],['Pivot Point','Опорная точка','Вокруг чего трансформировать','.'],['Orientations','Ориентации осей','Global, Local, Normal и свои',','],['Snapping','Привязка','К вершинам, рёбрам, граням, сетке','Shift+Tab']],
+err:['Дверь открывается из середины — значит Origin не на петле.','Забытая включённая привязка делает движения «прыгающими».'],
+v:[['-c0Evpf8V3A','Инструмент привязки Snapping (Ryan King Art)','EN'],['Vykau009lJI','Меню 3D Cursor Snap','EN']],
+hw:'Сделайте комод: ящики выдвигаются ровно по оси, дверца вращается вокруг петли, ручки приклеены к фасаду привязкой к грани.',
+check:['Origin дверцы стоит на петле','Между деталями нет щелей и пересечений','Использовала Shift+S минимум 3 раза'],
+plus:'Расставьте 12 делений часов, вращая копию вокруг 3D Cursor.',
+q:[['Вокруг чего вращается объект при Pivot = 3D Cursor?',['Вокруг 3D-курсора','Вокруг центра мира всегда','Вокруг камеры'],'Pivot определяет центр трансформации.']]});
+
+L('b1','Порядок в сцене',35,{
+why:'В интерьере или анимации сотни объектов. Коллекции работают как папки, Parent связывает «ребёнка» с «родителем», связанные копии меняются все разом. Порядок экономит часы.',
+how:['M переносит объекты в коллекцию, F2 переименовывает.','Shift+D — обычная копия, Alt+D — связанная (общая геометрия).','Выделите детей, последним родителя, затем Ctrl+P.','Ctrl+J объединяет объекты; в Edit Mode клавиша P разделяет.','H скрывает, Alt+H показывает всё.','Правый клик по объекту в Outliner → Mark as Asset: он появится в Asset Browser.'],
+tools:[['Collections','Коллекции','Группы объектов','M'],['Duplicate Linked','Связанная копия','Меняете одну — меняются все','Alt+D'],['Parent','Родитель','Дети следуют за родителем','Ctrl+P / Alt+P'],['Join / Separate','Объединить / разделить','Управление составом объекта','Ctrl+J / P'],['Link Data','Связать данные','Передать материалы или модификаторы','Ctrl+L'],['Asset Browser','Библиотека ассетов','Повторное использование моделей','Mark as Asset']],
+err:['Ctrl+P: родитель выделяется последним (он активный, светлее).','Сохраняйте версии: room_v01, room_v02.'],
+v:[['ph6QUXNq5aE','Outliner и коллекции (Ryan King Art)','EN'],['drOjNvBH0ec','Parent-связи в Outliner','EN']],s:'Blender collections parenting outliner asset browser tutorial',
+hw:'Наведите порядок в сцене из прошлых уроков: коллекции «Мебель», «Декор», «Свет», понятные имена, 6 стульев связанными копиями. Создайте 3 ассета.',
+check:['Нет имён вроде Cube.017','Изменение одного стула меняет все','Ассеты перетаскиваются из Asset Browser'],
+plus:'Сделайте солнечную систему: планеты крутятся вместе с родителями (Empty).',
+q:[['Чем Alt+D отличается от Shift+D?',['Копии делят одну геометрию','Копия создаётся без материала','Ничем'],'Связанная копия экономит память и редактируется вместе.']]});
+
+L('b2','Edit Mode и выделение',40,{
+why:'Edit Mode открывает строение меша: вершины (vertex), рёбра (edge), грани (face). Хорошее выделение — половина моделирования: чем быстрее вы выбираете нужное, тем быстрее работаете.',
+how:['Tab входит и выходит из Edit Mode; 1, 2, 3 — вершины, рёбра, грани.','Alt+клик выделяет петлю, Ctrl+Alt+клик — кольцо.','Ctrl+клик — кратчайший путь, L под курсором — связанную часть.','Alt+Z включает X-Ray, чтобы выделять и дальнюю сторону.','O включает Proportional Editing, колесо меняет радиус влияния.'],
+tools:[['Select modes','Режимы выделения','Вершины, рёбра, грани','1 · 2 · 3'],['Box / Circle Select','Рамка и кисть','Выделение области','B / C'],['Loop Select','Петля','Замкнутая цепочка рёбер','Alt+клик'],['Select Linked','Связанное','Весь кусок меша','L / Ctrl+L'],['Grow / Shrink','Расширить / сузить','Соседние элементы','Ctrl+Numpad + / −'],['Invert','Инвертировать','Выбрать остальное','Ctrl+I'],['Proportional Editing','Мягкое редактирование','Плавно тянет соседние точки','O']],
+err:['Без X-Ray в режиме Solid рамка берёт только видимые элементы.','Добавили объект в Edit Mode — он станет частью текущего меша.'],
+v:[['RV199bHZs_E','Object и Edit Mode (Blender Fundamentals, часть 9)','EN'],['Ycp17kDVxrA','Введение в Edit Mode','EN']],
+hw:'Из плоскости с разбиением 50×50 сделайте ландшафт с горой, долиной и рекой, используя только выделение и Proportional Editing.',
+check:['Попробовала разные Falloff','Использовала петли и кратчайший путь','Склоны плавные, без «игл»'],
+plus:'Из сферы вытяните форму груши или кабачка.',
+q:[['Какая комбинация выделяет петлю рёбер?',['Alt+клик','Shift+D','Ctrl+B'],'Alt+клик по ребру выделяет loop.']]});
+
+L('b2','Extrude и Inset',45,{
+why:'Extrude выдавливает новую геометрию из выделенного: так растут стены, ножки, пальцы. Inset создаёт грань внутри грани: рамы окон, экраны, панели. Это два самых частых инструмента моделинга.',
+how:['Выделите грань, нажмите E и задайте расстояние.','Alt+E открывает варианты: вдоль нормалей, по отдельности.','I делает вставку; повторное I во время операции — для каждой грани отдельно.','Комбинация I → E внутрь даёт окно, нишу или чашку.','Alt+S двигает грани вдоль нормалей (утолщение).'],
+tools:[['Extrude Region','Выдавливание','Новая геометрия из выделения','E'],['Extrude variants','Варианты выдавливания','Along Normals, Individual Faces','Alt+E'],['Inset Faces','Вставка граней','Внутренняя окантовка','I'],['Shrink/Fatten','Сжать / раздуть','Движение по нормалям','Alt+S']],
+err:['Нажали E и отменили ПКМ — копия осталась на месте. Нажмите Ctrl+Z или M → By Distance.','Выдавливание внутрь через стенку создаёт вывернутые грани.'],
+v:[['atWsdWadG6M','Extrude, Inset, Bevel и Loop Cut','EN']],
+hw:'Смоделируйте домик или многоэтажный фасад из одного куба: окна, дверь, крыльцо, труба.',
+check:['Всё выращено из одного меша','Окна сделаны Inset + Extrude','Нет двойных вершин (проверила Merge by Distance)'],
+plus:'Сделайте кружку с полой серединой и ручкой, соединённой с корпусом.',
+q:[['Какой инструмент сделает рамку внутри грани?',['Inset','Knife','Spin'],'Inset (I) создаёт внутренний контур.']]});
+
+L('b2','Loop Cut и Bevel',45,{
+why:'Loop Cut добавляет кольцо рёбер там, где нужна деталь или жёсткость формы. Bevel скругляет и фаскует углы. В реальности идеально острых краёв нет, поэтому фаска сразу делает модель живой: на ней появляются блики.',
+how:['Ctrl+R, наведите, колесом задайте число разрезов, кликните и сдвиньте.','G G двигает выделенные рёбра вдоль поверхности (Edge Slide).','Ctrl+B — фаска; колесо добавляет сегменты.','Ctrl+Shift+B скругляет вершины.','Перед фаской примените Scale.'],
+tools:[['Loop Cut','Петлевой разрез','Добавляет кольцо рёбер','Ctrl+R'],['Edge Slide','Скольжение ребра','Сдвиг без искажения формы','G G'],['Bevel','Фаска','Скругление рёбер','Ctrl+B'],['Vertex Bevel','Фаска вершин','Скругление углов','Ctrl+Shift+B'],['Offset Edge Loop','Парные петли','Две петли по бокам выделенной','Ctrl+Shift+R']],
+err:['Loop Cut не идёт по треугольникам и n-gon.','Неравномерная фаска = неприменённый масштаб.'],
+v:[['dC0CZtsWllc','Extrude, Bevel, Loop Cut, Knife: основы','EN']],
+hw:'Смоделируйте пульт, смартфон или тостер с мягкими краями и разными радиусами скругления.',
+check:['Минимум два разных радиуса фаски','Блики идут плавно','Кнопки не пересекают корпус'],
+plus:'Сделайте диван с мягкими подушками только петлями и фаской.',
+q:[['Что меняет колесо мыши во время Ctrl+R?',['Количество разрезов','Цвет объекта','Скорость камеры'],'Колесо задаёт число петель.']]});
+
+L('b2','Knife, Fill, Merge, Spin и другие',50,{
+why:'Это инструменты «хирургии» меша. Knife режет где угодно, Fill и Bridge закрывают дыры, Merge сшивает точки, Spin создаёт тела вращения, Dissolve убирает лишнее, не оставляя дыр.',
+how:['K — нож: ставьте точки, Enter подтверждает; C — угол по шагам, Z — резать насквозь.','F создаёт ребро или грань; Ctrl+F → Grid Fill заполняет круг четырёхугольниками.','Выделите два контура, Ctrl+E → Bridge Edge Loops.','M объединяет вершины; J режет грань между двумя вершинами.','Spin и Bisect находятся на левой панели (T). Spin вращает вокруг 3D Cursor.'],
+tools:[['Knife','Нож','Произвольный разрез','K'],['Bisect','Рассечение плоскостью','Ровный срез всей модели','панель T'],['Fill / Grid Fill','Заполнение','Закрывает отверстия','F'],['Bridge Edge Loops','Мост','Соединяет два контура','Ctrl+E'],['Merge','Слияние вершин','Сшивает точки','M'],['Connect Path','Соединить вершины','Разрез грани между точками','J'],['Spin','Вращение профиля','Вазы, бокалы, арки','панель T'],['Dissolve','Растворить','Убрать без дыр','Ctrl+X'],['Rip','Разрыв','Расцепить вершины','V'],['Poly Build','Построение полигонов','Рисование граней по точкам','панель T']],
+err:['Delete Vertices оставляет дыру; чтобы убрать только рёбра, используйте Dissolve.','Spin оставляет двойные вершины на стыке — объедините их.'],
+v:[['DiD6ss4cnZk','Blender 4.3: инструменты Edit Mode','EN']],s:'Blender knife bisect spin bridge grid fill tutorial',
+hw:'Сделайте натюрморт: ваза и бокал через Spin, разрезанное яблоко через Bisect, корзина с мостом-ручкой.',
+check:['Профиль вазы нарисован самостоятельно','Использовала минимум 5 инструментов из списка','Нет дыр в местах, где их не должно быть'],
+plus:'Вырежьте ножом узор на тыкве и выдавите его.',
+q:[['Чем лучше убрать лишнее ребро без дыры?',['Dissolve','Delete → Faces','Hide'],'Dissolve сохраняет поверхность.']]});
+
+L('b2','Топология и чистка меша',45,{
+why:'Топология — рисунок рёбер на поверхности. Четырёхугольники (quads) хорошо сглаживаются и гнутся. Треугольники и n-gon допустимы на плоских местах, но портят деформацию. Нормали показывают, где у грани «лицо».',
+how:['Включите Overlays → Face Orientation: синее снаружи, красное — вывернуто.','Shift+N пересчитывает нормали.','M → By Distance убирает двойные вершины.','Select → Select All by Trait → Non Manifold покажет дыры и ошибки.','Overlays → Statistics показывает число полигонов.','Shade Auto Smooth сглаживает вид, сохраняя острые углы.'],
+tools:[['Recalculate Normals','Пересчёт нормалей','Чинит вывернутые грани','Shift+N'],['Merge by Distance','Убрать дубли','Склеивает совпадающие точки','M'],['Tris to Quads','Треугольники в квады','Упрощает сетку','Alt+J'],['Triangulate','Триангуляция','Квады в треугольники','Ctrl+T'],['Face Orientation','Проверка нормалей','Цветовая подсветка','Overlays'],['Shade Smooth / Auto','Сглаживание','Визуально мягкая поверхность','ПКМ по объекту']],
+err:['Сглаживание не добавляет полигоны, оно меняет только отображение.','Вывернутые нормали ломают рендер, игры и печать.'],
+v:[['47pBGMPFZMI','Чистый меш и топология','EN'],['E1KPr8rSBzE','Как исправить плохую топологию','EN']],s:'Blender topology normals mesh cleanup tutorial',
+hw:'Проверьте все свои прошлые модели: найдите и исправьте дубли, вывернутые нормали и неудачные n-gon.',
+check:['Вся модель синяя в Face Orientation','Non Manifold показывает только задуманные отверстия','Записала в заметках свои частые ошибки'],
+plus:'Перестройте топологию крышки цилиндра через Grid Fill.',
+q:[['Красная грань в Face Orientation означает…',['Нормаль направлена внутрь','Грань выделена','Материал красный'],'Исправляется Shift+N или Flip.']]});
+
+L('b3','Модификаторы: создающие',55,{
+why:'Модификатор меняет модель, не разрушая оригинал: настройки можно править в любой момент. Группа Generate создаёт новую геометрию: отражения, копии, толщину, сглаживание.',
+how:['Properties → значок гаечного ключа → Add Modifier.','Порядок важен: стек считается сверху вниз.','Mirror: поставьте Origin на ось симметрии и включите Clipping.','Array: ряды и круги копий (в новых версиях есть режимы линии, круга и кривой).','Ctrl+A при наведении на модификатор применяет его.'],
+tools:[['Mirror','Зеркало','Симметричное моделирование','—'],['Array','Массив','Повторение объекта','—'],['Solidify','Толщина','Делает из поверхности стенку','—'],['Bevel Modifier','Фаска-модификатор','Неразрушающие фаски','—'],['Subdivision Surface','Подразделение','Сглаживает и уплотняет','Ctrl+1…5'],['Screw','Винт','Спирали и тела вращения','—'],['Boolean','Булев','Вычитание и объединение форм','—'],['Remesh','Перестроение','Новая равномерная сетка','—'],['Decimate','Упрощение','Уменьшает число полигонов','—'],['Skin','Кожа','Объём вокруг рёбер: ветки, скелеты','—'],['Wireframe','Каркас','Решётка по рёбрам','—'],['Weld','Сварка','Склеивает близкие вершины','—']],
+err:['Неприменённый масштаб искажает Solidify и Bevel.','Mirror отражает от Origin, а не от центра сцены.'],
+v:[['Svnlmzrac0E','Все Generate-модификаторы за 7 минут','EN'],['ogRBzy94ceg','Все модификаторы Blender 5.1','EN']],
+hw:'Спроектируйте забор или мост из одного модуля: Mirror, Array, Solidify и Bevel вместе.',
+check:['Модификаторы не применены','Длину можно изменить одним числом','Поэкспериментировала с порядком стека'],
+plus:'Сделайте винтовую лестницу или пружину.',
+q:[['Почему модификаторы называют неразрушающими?',['Оригинальный меш остаётся и настройки можно менять','Файл нельзя удалить','Они не влияют на вид'],'Изменения вычисляются поверх исходной геометрии.']]});
+
+L('b3','Модификаторы: деформирующие',45,{
+why:'Группа Deform не добавляет геометрию, а изменяет форму: гнёт, скручивает, обтягивает, ведёт вдоль кривой. Так быстро получаются сложные изгибы, которые трудно сделать вручную.',
+how:['Дайте модели достаточно разрезов: без них гнуть нечего.','Simple Deform: Twist, Bend, Taper, Stretch.','Curve: объект повторяет форму кривой (совместите Origin).','Lattice: клетка-деформатор; двигаете её точки — меняется модель.','Shrinkwrap прижимает одну поверхность к другой.'],
+tools:[['Simple Deform','Простая деформация','Скрутить, согнуть, сузить','—'],['Curve Modifier','По кривой','Трубы, цепи, дороги','—'],['Lattice','Решётка','Мягкое изменение пропорций','—'],['Shrinkwrap','Обтягивание','Прижать к поверхности','—'],['Displace','Смещение','Рельеф по текстуре','—'],['Cast','Приведение к форме','К сфере, цилиндру, кубу','—'],['Smooth','Сглаживание','Смягчает неровности','—'],['Wave','Волна','Анимированные волны','—']],
+err:['Ось деформации зависит от локальных осей объекта.','Array должен стоять выше Curve в стеке.'],
+v:[['ogRBzy94ceg','Все модификаторы Blender 5.1','EN'],['9xNdPA65dJo','Кривые и модификатор Curve','EN']],
+hw:'Придумайте «странную мебель»: витую лампу, изогнутое кресло, цепочку вдоль кривой.',
+check:['Минимум три деформирующих модификатора','Нет изломов из-за нехватки разрезов','Цепь повторяет изгиб кривой'],
+plus:'Наденьте наклейку-этикетку на бутылку через Shrinkwrap.',
+q:[['Объект не гнётся Simple Deform. Частая причина?',['Мало разрезов','Нет материала','Выключен свет'],'Деформировать можно только имеющиеся вершины.']]});
+
+L('b3','Boolean и Hard Surface',50,{
+why:'Булевы операции вычитают, объединяют и пересекают формы: отверстия, пазы, технические детали. Hard Surface — моделирование твёрдых предметов: техники, приборов, мебели.',
+how:['Добавьте «резак», в модификаторе Boolean выберите Difference, Union или Intersect.','Спрячьте резак или поставьте ему Display As → Wire.','В Get Extensions установите Bool Tool: Ctrl+Numpad − вычитает.','После булевых добавьте Bevel Modifier для аккуратных краёв.','Проверьте нормали и замкнутость меша.'],
+tools:[['Difference','Вычитание','Вырезает отверстие','Boolean'],['Union','Объединение','Сливает тела','Boolean'],['Intersect','Пересечение','Оставляет общее','Boolean'],['Bool Tool','Расширение','Быстрые булевы','Ctrl+Numpad − / +'],['Edge Crease / Sharp','Острота рёбер','Управление краями','Shift+E / Ctrl+E']],
+err:['Совпадающие грани резака и модели дают артефакты — сделайте резак чуть длиннее.','Булевы плохо работают с незамкнутыми мешами.'],
+v:[['NpOK_A3-tjw','Boolean + Bevel для Hard Surface','EN'],['_Esv8E7A4T4','Отверстия модификатором Boolean','EN']],s:'Blender boolean hard surface modeling beginner tutorial',
+hw:'Спроектируйте свой гаджет: колонку, камеру или кофемашину с отверстиями, решёткой и кнопками.',
+check:['Использованы все три операции','Резаки в отдельной коллекции','Края с фаской, без артефактов'],
+plus:'Сделайте перфорированную панель: Array резаков + один Boolean.',
+q:[['Какая операция делает отверстие?',['Difference','Union','Intersect'],'Difference вычитает резак из объекта.']]});
+
+L('b3','Сглаженное моделирование (SubD)',45,{
+why:'При Subdivision Surface вы управляете простой «клеткой», а получаете гладкую форму. Так делают чашки, обувь, мягкую мебель, персонажей.',
+how:['Нажмите Ctrl+2 на объекте.','Моделируйте с минимумом вершин.','Держащие петли (Ctrl+R) рядом с краем делают его чётче.','Shift+E (Crease) заостряет ребро без новой геометрии.','Следите, чтобы сетка состояла из квадов.'],
+tools:[['Subdivision Surface','Подразделение','Гладкая форма из простой','Ctrl+2'],['Holding Loops','Поддерживающие петли','Контроль остроты','Ctrl+R'],['Mean Crease','Складка','Острые рёбра в SubD','Shift+E']],
+err:['Большие уровни подразделения тормозят компьютер.','N-gon на изогнутой поверхности дают складки.'],
+v:[['dBz09j-kv0k','Острые края при Subdivision Surface','EN']],
+hw:'Смоделируйте по фото любой плавный предмет из своей комнаты: чайник, кроссовок, кресло.',
+check:['Базовая клетка простая','Есть и мягкие, и чёткие края','Нет сморщенных участков'],
+plus:'Сделайте предмет с отверстием в изогнутой поверхности без булевых.',
+q:[['Как сделать край резче при SubD?',['Добавить петлю рядом с ребром','Уменьшить свет','Переименовать объект'],'Близкие петли удерживают форму.']]});
+
+L('b3','Кривые и текст',45,{
+why:'Кривая задаётся несколькими точками и всегда остаётся гладкой. Из неё делают провода, трубы, узоры, лианы, логотипы. Text создаёт объёмные надписи.',
+how:['Shift+A → Curve → Bezier, затем Tab.','E продолжает кривую, V меняет тип ручек.','В свойствах Geometry увеличьте Bevel Depth — получится труба.','Alt+S меняет толщину в точке, Ctrl+T — наклон.','Object → Convert → Mesh превращает кривую или текст в меш.'],
+tools:[['Bezier Curve','Кривая Безье','Точки с ручками','Shift+A'],['Handle Type','Тип ручек','Плавный или острый угол','V'],['Radius','Радиус в точке','Переменная толщина','Alt+S'],['Bevel / Taper Object','Профиль и сужение','Сечение произвольной формы','свойства кривой'],['Text','Текст','Объёмные буквы','Shift+A'],['Convert','Преобразование','В меш для редактирования','меню Object']],
+err:['После Convert вернуть кривую с настройками нельзя — сделайте копию.','Масштаб кривой тоже влияет на толщину.'],
+v:[['65-P5oLItq8','Основы кривых (интерфейс 2.9)','EN'],['fvNjI9LFLas','Профиль + путь','EN']],
+hw:'Придумайте неоновую вывеску со своим словом и рисунком, а рядом провода разной толщины.',
+check:['Кривые нарисованы самостоятельно','Есть переменный радиус','Использован Text или собственный профиль'],
+plus:'Сделайте багет для картины из профиля и пути.',
+q:[['Что превращает кривую в трубу?',['Bevel Depth','Inset','Knife'],'Глубина фаски даёт кривой объём.']]});
+
+L('b3','Проект: интерьер',90,{
+why:'Первый большой проект соединяет всё: размеры, модульность, модификаторы, порядок. Главное — планировать: референсы → блокинг (простые коробки) → форма → детали.',
+how:['Соберите 5–10 референсов и выберите стиль.','Сделайте блокинг комнаты в реальных размерах.','Крупные предметы, затем средние, затем мелкие.','Повторы делайте связанными копиями или Array.','Image → Reference (перетащите фото в вид) помогает моделировать по картинке.'],
+tools:[['Reference Image','Референс в сцене','Картинка-ориентир','Shift+A → Image'],['Measure','Рулетка','Замер расстояний','панель T'],['Annotate','Пометки','Заметки прямо в 3D','D + рисование']],
+err:['Детализация с самого начала ведёт к брошенному проекту.','Проверяйте масштаб по фигуре человека ростом 1,7 м.'],
+v:[['8VmXzjgWQEg','Low-poly кафе для начинающих (Joey Carlino)','EN']],
+hw:'Смоделируйте СВОЮ комнату мечты (не кафе из видео): минимум 10 предметов.',
+check:['Размеры реалистичны','Сцена разложена по коллекциям','Ни один предмет не скопирован из видео'],
+plus:'Сделайте два варианта расстановки и сравните.',
+q:[['С чего начинают большой проект?',['С референсов и блокинга','С мелких деталей','С рендера'],'Сначала пропорции, потом детали.']]});
+
+L('b4','UV-развёртка',55,{
+why:'UV — это плоская «выкройка» модели, по которой на неё ложится картинка. Без хорошей развёртки текстуры растягиваются.',
+how:['В Edit Mode разметьте швы: выделите рёбра, U → Mark Seam.','Выделите всё, U → Unwrap.','В UV Editor двигайте острова теми же G, R, S.','Проверьте растяжения клетчатой картинкой (Color Grid).','UV → Pack Islands плотно уложит острова.'],
+tools:[['Mark Seam','Шов','Где разрезать выкройку','U'],['Unwrap','Развёртка','Раскладывает по швам','U'],['Smart UV Project','Авторазвёртка','Быстро для техники','U'],['Project from View','Проекция с вида','Для плоских сторон','U'],['Pin / Unpin','Закрепить','Фиксирует точки UV','P / Alt+P'],['Pack Islands','Упаковка','Экономит место','меню UV']],
+err:['Неприменённый масштаб растягивает UV.','Прячьте швы там, где их не видно.'],
+v:[['Df8-ftyqZ_8','UV Unwrapping для начинающих (Ryan King Art)','EN'],['JwkgVckqGw4','Полный разбор UV (CG Boost)','EN']],
+hw:'Разверните три разных предмета: коробку с упаковкой вашего дизайна, кружку и мягкую игрушку.',
+check:['Клетки на модели квадратные','Швы спрятаны','Острова не пересекаются'],
+plus:'Сделайте игральный кубик с уникальной гранью на каждой стороне.',
+q:[['Что делает Mark Seam?',['Задаёт линию разреза развёртки','Удаляет ребро','Добавляет свет'],'Шов показывает, где раскрыть поверхность.']]});
+
+L('b4','Материалы и Principled BSDF',50,{
+why:'Материал описывает, как поверхность реагирует на свет. Principled BSDF — универсальный шейдер: пластик, металл, стекло, кожа настраиваются несколькими параметрами.',
+how:['Material Properties → New; Z → Material Preview.','Base Color — цвет, Roughness — матовость, Metallic — металл (обычно 0 или 1).','Transmission Weight + IOR 1.45 дают стекло.','Emission Color и Strength — свечение.','Несколько материалов: слот → выделить грани → Assign.'],
+tools:[['Base Color','Основной цвет','Цвет поверхности','—'],['Roughness','Шероховатость','Глянец или мат','—'],['Metallic','Металличность','Металл или диэлектрик','—'],['Transmission / IOR','Прозрачность и преломление','Стекло, вода','—'],['Subsurface','Подповерхностное рассеивание','Кожа, воск','—'],['Emission','Свечение','Лампы, экраны','—'],['Material Slots','Слоты','Несколько материалов на объекте','Assign']],
+err:['Оценивайте материал при хорошем свете (HDRI).','Чисто чёрный и чисто белый цвет выглядят нереалистично.'],
+v:[['MLfYCbv1UUA','Полный гид по материалам, текстурам и нодам','EN']],
+hw:'Сделайте «витрину материалов»: 8 шаров — матовый и глянцевый пластик, золото, шероховатый металл, стекло, воск, неон, бархат.',
+check:['Материалы названы','Металлы имеют Metallic 1','Материал узнаётся без подписи'],
+plus:'Перекрасьте интерьер в двух разных палитрах.',
+q:[['Какой параметр отвечает за матовость?',['Roughness','Metallic','IOR'],'Чем выше Roughness, тем матовее.']]});
+
+L('b4','Ноды и PBR-текстуры',55,{
+why:'Shader Editor соединяет блоки-ноды: текстуры, цвета, математику. Процедурные текстуры бесконечны и не требуют картинок, PBR-наборы (цвет, шероховатость, нормали) дают реализм.',
+how:['Preferences → Add-ons: включите Node Wrangler.','Выберите Principled и нажмите Ctrl+Shift+T для загрузки PBR-набора.','Ctrl+T добавляет Texture Coordinate и Mapping.','Карты Roughness и Normal ставьте в Non-Color.','Ctrl+Shift+клик показывает выход любого нода.'],
+tools:[['Noise / Voronoi / Wave','Процедурные текстуры','Узоры без картинок','Shift+A'],['Color Ramp','Градиент','Перекрашивает значения','Shift+A'],['Mix','Смешивание','Объединяет цвета и значения','Shift+A'],['Mapping','Положение текстуры','Масштаб и поворот','Ctrl+T'],['Normal Map / Bump','Рельеф','Имитация неровностей','Shift+A'],['Node Wrangler','Помощник нод','Быстрые связки','Ctrl+Shift+T'],['Cut Links','Разрезать связи','Удалить соединения','Ctrl+ПКМ']],
+err:['Normal-текстуру подключают через нод Normal Map.','Неверное цветовое пространство даёт странный блеск.'],
+v:[['MLfYCbv1UUA','Полный гид по материалам, текстурам и нодам','EN']],s:'Blender procedural texture nodes tutorial',
+hw:'Создайте процедурные дерево, камень и ржавый металл, затем сравните с одним PBR-набором.',
+check:['Три процедурных материала','Использован Color Ramp и Mix','Есть рельеф через Bump или Normal Map'],
+plus:'Сделайте материал планеты с океанами и облаками.',
+q:[['Какое пространство у карты нормалей?',['Non-Color','sRGB','Любое'],'Это данные, а не цвет.']]});
+
+L('b4','Texture Paint: рисование по модели',45,{
+why:'Texture Paint позволяет рисовать кистью прямо на 3D-модели: лица, потёртости, стилизованные текстуры.',
+how:['Сначала сделайте UV-развёртку.','Откройте Texture Paint и создайте новую картинку Base Color.','F меняет размер кисти, Shift+F — силу.','Включите симметрию для парных деталей.','Сохраните картинку: Image → Save (Alt+S в редакторе изображения).'],
+tools:[['Paint Draw','Кисть','Нанесение цвета','—'],['Soften / Smear','Размытие и мазок','Смягчение переходов','—'],['Fill','Заливка','Большие участки','—'],['Stencil / Texture mask','Трафарет','Рисование узором','настройки кисти'],['Symmetry','Симметрия','Зеркальные мазки','панель сверху']],
+err:['Картинка не сохраняется вместе с .blend автоматически — сохраните или упакуйте её.','Плохие UV = кривые мазки.'],
+v:[['6jT4K0JpGNs','Texture Painting для начинающих','EN']],s:'Blender texture painting beginner tutorial',
+hw:'Раскрасьте стилизованный предмет (сундук, гриб, домик): база, тени, блики, потёртости.',
+check:['Свой набор из 3–5 цветов','Есть объём, нарисованный цветом','Текстура сохранена файлом'],
+plus:'Нарисуйте лицо игрушке.',
+q:[['Что нужно сделать перед покраской?',['UV-развёртку','Риг','Симуляцию'],'Мазки записываются в UV-картинку.']]});
+
+L('b4','Запекание текстур (Baking)',50,{
+why:'Baking записывает свет, процедурный материал или детали сложной модели в картинку. Это нужно для игр и экспорта: другие программы не понимают ноды Blender.',
+how:['Выберите движок Cycles.','Добавьте в материал нод Image Texture с пустой картинкой и сделайте его активным (не подключая).','Render Properties → Bake → выберите тип и нажмите Bake.','Для переноса деталей: сначала high-poly, затем low-poly, включите Selected to Active.','Сохраните результат.'],
+tools:[['Bake Diffuse','Запечь цвет','Без света и теней','Cycles'],['Bake Normal','Запечь нормали','Детали high-poly на low-poly','Cycles'],['Bake AO','Запечь затенение','Мягкие тени в щелях','Cycles'],['Selected to Active','С выбранного на активный','Перенос между моделями','Bake']],
+err:['«No active image» — не выделен нод картинки в материале.','Артефакты лечатся настройкой Extrusion.'],
+v:[['Se8GdHptD4A','Texture Baking для начинающих (Ryan King Art)','EN']],
+hw:'Запеките один процедурный материал и нормали с детальной модели на простую.',
+check:['Простая модель выглядит почти как сложная','Нет чёрных пятен','Карты сохранены'],
+plus:'Соберите атлас: несколько предметов на одной текстуре.',
+q:[['Каким движком выполняют запекание?',['Cycles','Workbench','Любым'],'Встроенный Bake работает в Cycles.']]});
+
+L('b5','Освещение',45,{
+why:'Свет определяет настроение и объём. Хорошая модель при плохом свете выглядит плоско. База — трёхточечная схема: основной, заполняющий и контровой свет.',
+how:['Shift+A → Light: Point, Sun, Spot, Area.','Чем больше источник, тем мягче тени.','World → Environment Texture подключает HDRI.','Меняйте цвет: тёплый основной и прохладный заполняющий.','Z → Rendered для проверки.'],
+tools:[['Point','Точечный','Лампочка','—'],['Sun','Солнце','Параллельные лучи','—'],['Spot','Прожектор','Конус света','—'],['Area','Площадной','Мягкий свет, окна и софтбоксы','—'],['HDRI World','Окружение','Реалистичный свет от панорамы','World'],['Light Linking','Связывание света','Свет только для выбранных объектов','свойства объекта']],
+err:['Много ярких источников убивают объём.','Сначала один источник, потом добавляйте.'],
+v:[['c720f4Gm4Ds','Как настроить свет: пошагово','EN']],
+hw:'Осветите одну сцену тремя способами: утро, вечер, ночь с неоном.',
+check:['Три разных настроения','Есть мягкие тени','Объект отделяется от фона'],
+plus:'Повторите свет из кадра фильма, который вам нравится.',
+q:[['Как сделать тени мягче?',['Увеличить размер источника','Уменьшить объект камеры','Убрать материалы'],'Большой источник даёт мягкую тень.']]});
+
+L('b5','Камера и композиция',35,{
+why:'Камера — это глаза зрителя. Фокусное расстояние, ракурс и композиция решают, как выглядит работа.',
+how:['Numpad 0 — вид из камеры.','Ctrl+Alt+Numpad 0 ставит камеру по текущему виду.','Focal Length: 24 мм широко, 50 мм естественно, 85 мм портретно.','Включите Depth of Field и выберите объект фокуса.','Viewport Display → Composition Guides: правило третей.'],
+tools:[['Camera','Камера','Кадр рендера','Numpad 0'],['Align to View','Камера по виду','Быстрое кадрирование','Ctrl+Alt+Numpad 0'],['Focal Length','Фокусное расстояние','Угол обзора','свойства камеры'],['Depth of Field','Глубина резкости','Размытие фона','свойства камеры'],['Track To','Слежение','Камера смотрит на цель','Constraints']],
+err:['Слишком широкий угол искажает интерьер.','Обрезанные «впритык» объекты выглядят тесно.'],
+v:[['Hpomq8b-YJM','Камеры: кадр, объективы, композиция','EN'],['1_Nh_ZEckkU','Глубина резкости','EN']],s:'Blender camera composition depth of field tutorial',
+hw:'Сделайте 4 кадра своей комнаты: общий, средний, крупный и необычный ракурс.',
+check:['Использованы разные фокусные расстояния','Есть кадр с размытым фоном','Главный объект читается сразу'],
+plus:'Сделайте изометрический рендер (Orthographic).',
+q:[['Какое фокусное расстояние ближе к «портретному»?',['85 мм','18 мм','10 мм'],'Длинный фокус меньше искажает лицо.']]});
+
+L('b5','Рендер: EEVEE и Cycles',45,{
+why:'EEVEE быстрый и похож на игровую графику, Cycles трассирует лучи и даёт реализм, Workbench нужен для черновиков. Правильные настройки экономят часы.',
+how:['Render Properties → выберите Render Engine.','В Cycles включите GPU и Denoise.','Output Properties: размер кадра и папка.','F12 — кадр, Ctrl+F12 — анимация.','Сохраняйте картинку: Alt+S в окне рендера.'],
+tools:[['EEVEE','Быстрый движок','Анимации, стилизация','—'],['Cycles','Трассировка лучей','Реализм','—'],['Samples / Denoise','Качество и шум','Баланс скорости','—'],['Color Management','Цвет','View Transform, экспозиция','—'],['Render Region','Рендер области','Проверка фрагмента','Ctrl+B в виде камеры']],
+err:['Анимацию рендерьте кадрами PNG: при сбое не начинать заново.','Огромные Samples часто не нужны с Denoise.'],
+v:[['bRluQr0i5LU','Реалистичный свет в Cycles и EEVEE','EN']],
+hw:'Отрендерите одну сцену в обоих движках и запишите разницу во времени и качестве.',
+check:['Два финальных изображения','Шум не заметен','Записала выводы'],
+plus:'Добейтесь, чтобы EEVEE был максимально похож на Cycles.',
+q:[['Какая клавиша рендерит один кадр?',['F12','F2','F9'],'F12 — рендер изображения.']]});
+
+L('b5','Compositing: постобработка',40,{
+why:'Compositor обрабатывает готовый рендер нодами: свечение, цветокоррекция, фон, туман. Это финальные штрихи без повторного рендера.',
+how:['Откройте Compositing и создайте новое дерево нод.','Соедините Render Layers с выходом.','Добавьте Glare для свечения.','Color Balance меняет настроение.','Проверяйте результат через Viewer.'],
+tools:[['Glare','Свечение','Ореолы и блики','—'],['Color Balance','Цветовой баланс','Тонировка','—'],['Alpha Over','Наложение','Замена фона','—'],['View Layers / Passes','Слои и проходы','Раздельная обработка','—'],['Denoise','Шумоподавление','Чистый кадр','—']],
+err:['Названия нод и меню отличаются между версиями — в 5.x ищите ноду через поиск Shift+A.','Не пересвечивайте эффектами.'],
+v:[['Hl_3fhXIHVw','Первые шаги в композитинге (версия 3.4)','EN']],
+hw:'Сделайте «до и после»: один рендер и два стиля обработки.',
+check:['Есть свечение или тонировка','Эффект поддерживает идею','Сохранены обе версии'],
+plus:'Замените фон рендера своей фотографией.',
+q:[['Нужно ли перерендеривать сцену ради тонировки?',['Нет, это делает Compositor','Да, всегда','Только в EEVEE'],'Постобработка работает с готовым кадром.']]});
+L('b6','Sculpt Mode: основные кисти',60,{
+why:'Скульптинг — лепка из «цифровой глины». Подходит для персонажей, существ, камней и органики.',
+how:['Откройте Sculpting или переключите режим (Ctrl+Tab).','F — размер кисти, Shift+F — сила.','Ctrl инвертирует действие, Shift сглаживает.','Включите симметрию по X.','Идите от крупных форм к мелким.'],
+tools:[['Draw','Рисование объёма','Поднимает или вдавливает','—'],['Clay Strips','Полосы глины','Набор массы','—'],['Grab','Захват','Меняет крупные формы','G'],['Smooth','Сглаживание','Убирает неровности','Shift'],['Crease','Складка','Морщины, канавки','—'],['Inflate','Раздувание','Объём по нормалям','—'],['Flatten / Scrape','Выравнивание','Плоские грани, камни','—'],['Snake Hook','Крюк','Рога, щупальца','—'],['Pinch','Щипок','Заостряет края','—']],
+err:['Мелкие детали на ранней стадии портят форму.','Клавиши кистей зависят от версии: все кисти доступны на полке ассетов внизу.'],
+v:[['nyZLLPQwMp4','Скульптинг с абсолютного нуля','EN']],
+hw:'Слепите три камня и фантастический гриб разными кистями.',
+check:['Использовано минимум 6 кистей','Силуэт читается','Есть крупные и мелкие формы'],
+plus:'Слепите голову дракона за 40 минут.',
+q:[['Что делает удержание Shift при скульпте?',['Включает сглаживание','Удаляет объект','Меняет материал'],'Shift временно переключает на Smooth.']]});
+
+L('b6','Remesh, Dyntopo, маски и Face Sets',55,{
+why:'Чтобы лепить дальше, нужна подходящая плотность сетки. Remesh перестраивает всю поверхность, Dyntopo добавляет полигоны под кистью, Multiresolution хранит уровни детализации.',
+how:['R задаёт размер вокселя, Ctrl+R запускает Voxel Remesh.','Dyntopo включается сверху в режиме скульпта.','Multiresolution: Subdivide для деталей поверх чистой сетки.','Маска защищает участки; Alt+M очищает, Ctrl+I инвертирует.','Face Sets делят модель на цветные зоны для работы по частям.'],
+tools:[['Voxel Remesh','Воксельный ремеш','Равномерная сетка, слияние частей','Ctrl+R'],['Dyntopo','Динамическая топология','Детали там, где рисуете','—'],['Multiresolution','Мультиразрешение','Уровни детализации','модификатор'],['Mask','Маска','Защита от кисти','M / Alt+M'],['Face Sets','Наборы граней','Изоляция частей','—'],['Mesh Filter','Фильтр меша','Эффект на всю модель','панель T']],
+err:['Remesh удаляет UV — делайте развёртку позже.','Слишком мелкий воксель может подвесить программу.'],
+v:[['iveM_C6cenA','Sculpt Remesh','EN']],
+hw:'Соберите существо из примитивов, объедините Remesh и доработайте с масками.',
+check:['Части слиты в одно тело','Использованы маска и Face Sets','Полигонов не больше, чем выдерживает ПК'],
+plus:'Добавьте чешую или поры на уровне Multires.',
+q:[['Что делает Voxel Remesh?',['Строит новую равномерную сетку','Красит модель','Создаёт кости'],'Он объединяет и выравнивает геометрию.']]});
+
+L('b6','Ретопология',60,{
+why:'После скульпта сетка тяжёлая и хаотичная. Ретопология строит поверх неё лёгкую чистую сетку из квадов для анимации и игр.',
+how:['Создайте плоскость и включите Snapping → Face Project.','Добавьте Shrinkwrap на новую сетку.','Стройте петли вокруг глаз, рта и суставов.','Используйте E, F, Ctrl+R и Poly Build.','Overlays → Retopology делает сетку видимой поверх скульпта.'],
+tools:[['Face Snapping','Привязка к поверхности','Новые точки ложатся на модель','Shift+Tab'],['Poly Build','Рисование полигонов','Быстрое построение','панель T'],['Shrinkwrap','Обтягивание','Прижимает сетку','модификатор'],['Quad Remesh','Авторемеш','Быстрый черновой вариант','Object Data → Remesh']],
+err:['Звёзды (5+ рёбер) не ставьте в местах сгиба.','Мало петель на локте или колене = излом при анимации.'],
+v:[['X2GNyEUvpD4','Ретопология: полный процесс бесплатными инструментами','EN'],['1myOZaxtHes','Retopology for Beginners (Ryan King Art)','EN']],
+hw:'Сделайте ретопологию своей головы существа или хотя бы лица.',
+check:['В основном квады','Есть круговые петли у глаз и рта','Развёртка и запекание нормалей сделаны'],
+plus:'Уложитесь в 3000 полигонов без потери силуэта.',
+q:[['Для чего нужна ретопология?',['Лёгкая чистая сетка для анимации','Добавить шум','Поменять цвет'],'Она делает модель управляемой.']]});
+
+L('b6','Волосы и мех',50,{
+why:'В современном Blender волосы — это объект Curves, который причёсывают кистями и настраивают нодами. Так делают причёски, мех, траву.',
+how:['Выделите модель с UV, Shift+A → Curve → Empty Hair.','Войдите в Sculpt Mode кривых.','Add добавляет пряди, Comb расчёсывает, Cut стрижёт.','Добавляйте готовые hair-ноды из Asset Browser: Clump, Frizz, Curl.','Материал — Principled Hair BSDF.'],
+tools:[['Add / Delete','Добавить и удалить пряди','Густота','—'],['Comb','Расчёска','Направление волос','—'],['Grow / Shrink','Длина','Рост и укорачивание','—'],['Puff / Pinch','Объём и пучки','Форма причёски','—'],['Hair Nodes','Ноды волос','Завитки, клоки, пушистость','Asset Browser']],
+err:['Без UV на поверхности волосы не прикрепятся.','Сначала направляющие пряди, потом густота детьми.'],
+v:[['ethg2nYSjqg','Быстрые стилизованные волосы и мех (4.0)','EN']],
+hw:'Сделайте пушистое существо и отдельную причёску.',
+check:['Есть направление роста','Использованы 2+ hair-нода','Отрендерено с подходящим светом'],
+plus:'Вырастите газон или ковёр с длинным ворсом.',
+q:[['Какой инструмент задаёт направление прядей?',['Comb','Inset','Boolean'],'Comb расчёсывает кривые волос.']]});
+
+L('b6','Проект: персонаж',120,{
+why:'Персонаж объединяет моделинг, скульпт, ретопологию, UV и материалы. Начните со стилизованного простого героя.',
+how:['Нарисуйте или найдите концепт спереди и сбоку.','Соберите тело из простых форм (Mirror или Skin).','Слепите форму, сделайте ретопологию.','UV, материалы или покраска.','Поставьте в позу Т или А для будущего рига.'],
+tools:[['Skin Modifier','Скелет-болванка','Быстрый набросок тела','модификатор'],['Mirror','Симметрия','Половина работы','модификатор'],['MatCap','Матовые шейдеры вида','Удобно оценивать форму','меню шейдинга']],
+err:['Слишком сложный дизайн для первого героя.','Пальцы, слипшиеся вместе, не дадут сделать риг.'],
+v:[['RneUcVxeqRg','Ретопология стилизованного персонажа (Blender 5)','EN']],s:'Blender stylized character modeling beginner full tutorial',
+hw:'Создайте собственного персонажа по своему рисунку.',
+check:['Свой дизайн','Чистая топология','Поза готова для рига'],
+plus:'Добавьте одежду и аксессуары.',
+q:[['В какой позе удобно делать риг?',['Т или А','Сидя','Скрестив руки'],'Конечности не пересекаются.']]});
+
+L('b7','Основы анимации',50,{
+why:'Keyframe запоминает значение в конкретный момент, Blender сам достраивает движение между ключами. Анимировать можно почти любое свойство.',
+how:['Выберите кадр, нажмите I.','Перейдите на другой кадр, переместите объект, снова I.','Space — проиграть.','Наведите курсор на любое поле и нажмите I, чтобы анимировать его.','Auto Keying (кружок в Timeline) ставит ключи сам.'],
+tools:[['Insert Keyframe','Ключ','Запомнить состояние','I'],['Timeline','Временная шкала','Управление кадрами','—'],['Dope Sheet','Лист ключей','Тайминг: G двигает, S растягивает','—'],['Auto Keying','Автоключи','Ключи при изменениях','—'],['Follow Path','Движение по пути','Камера и транспорт','Constraints'],['Frame Range','Диапазон','Длина ролика','Ctrl+Home / Ctrl+End']],
+err:['Частота кадров влияет на длительность: 24 fps → 48 кадров = 2 секунды.','Забытый Auto Keying портит сцену.'],
+v:[['xACMr9nFELU','Основы анимации и ключей (Ryan King Art)','EN']],
+hw:'Анимируйте, как открывается волшебная шкатулка или сундук, с изменением света.',
+check:['Анимированы объект и свойство','Есть паузы и ускорения','Ролик 3–6 секунд'],
+plus:'Сделайте облёт камерой вокруг комнаты.',
+q:[['Какая клавиша ставит ключ?',['I','K','G'],'I — Insert Keyframe.']]});
+
+L('b7','Graph Editor и принципы движения',50,{
+why:'Graph Editor показывает скорость движения кривыми. Принципы анимации (сжатие и растяжение, предвосхищение, инерция) делают движение живым.',
+how:['Откройте Graph Editor, нажмите Home.','T меняет интерполяцию: Constant, Linear, Bezier.','V меняет тип ручек.','Добавьте модификатор Cycles для зацикливания.','Двигайте ручки: пологий участок — медленно, крутой — быстро.'],
+tools:[['Interpolation','Интерполяция','Характер перехода','T'],['Handles','Ручки','Форма кривой','V'],['F-Curve Modifiers','Модификаторы кривых','Cycles, Noise','панель N'],['NLA Editor','Нелинейный монтаж действий','Смешивание анимаций','—'],['Motion Paths','Траектории','Видно дугу движения','—']],
+err:['Равномерное движение выглядит роботизированным.','Правьте крупные движения раньше мелких.'],
+v:[['4Mf2hgb1tP0','Плавная анимация: easing и Graph Editor','EN']],
+hw:'Анимируйте три мяча: тяжёлый, лёгкий и желеобразный — вес должен быть виден без подписи.',
+check:['Разный тайминг','Есть squash & stretch','Настроены кривые вручную'],
+plus:'Анимируйте прыжок лампы или мешка с эмоцией.',
+q:[['Что означает крутой участок кривой?',['Быстрое изменение','Паузу','Удаление ключа'],'Крутизна — это скорость.']]});
+
+L('b7','Риггинг: арматура и веса',60,{
+why:'Арматура — скелет из костей. Модель привязывают к нему, а Weight Painting задаёт, какая кость насколько двигает каждую часть.',
+how:['Shift+A → Armature, в Edit Mode кости растут клавишей E.','Назовите кости с .L и .R и используйте Armature → Symmetrize.','Выделите меш, затем арматуру, Ctrl+P → With Automatic Weights.','Двигайте кости в Pose Mode.','Исправляйте проблемы в Weight Paint: красный — полное влияние, синий — нет.'],
+tools:[['Edit / Pose Mode','Режимы костей','Построение и позирование','Tab / Ctrl+Tab'],['Extrude Bone','Продлить кость','Цепочки','E'],['Automatic Weights','Автовеса','Быстрая привязка','Ctrl+P'],['Weight Paint','Покраска весов','Тонкая настройка деформации','—'],['Vertex Groups','Группы вершин','Хранят веса','свойства меша'],['Reset Pose','Сброс позы','Вернуть в исходное','Alt+G / R / S']],
+err:['Перед привязкой примените Scale и Rotation у меша и арматуры.','Дубли вершин ломают автовеса.'],
+v:[['DDeB4tDVCGY','Rigging for impatient people','EN']],
+hw:'Сделайте риг настольной лампы, затем своего персонажа.',
+check:['Кости названы','Нет «прилипающих» вершин','Три выразительные позы'],
+plus:'Риг щупальца или хвоста.',
+q:[['Что показывает красный цвет в Weight Paint?',['Полное влияние кости','Ошибку','Отсутствие влияния'],'Красный = вес 1.']]});
+
+L('b7','IK, Constraints, Shape Keys',55,{
+why:'IK (обратная кинематика) двигает всю цепь за конечную точку: поставили ступню — колено согнулось. Constraints задают правила поведения. Shape Keys меняют форму меша: мимика, морфинг.',
+how:['В Pose Mode добавьте IK на последнюю кость цепи и укажите цель.','Chain Length ограничьте двумя костями для ноги.','Object Data → Shape Keys: создайте Basis и новый ключ.','Анимируйте Value ключом I.','Для быстрого рига людей и животных используйте расширение Rigify.'],
+tools:[['Inverse Kinematics','Обратная кинематика','Управление конечностью','Shift+I'],['Copy Location / Rotation','Копирование','Повторять за другим','Constraints'],['Child Of','Временный родитель','Взять предмет в руку','Constraints'],['Shape Keys','Ключи формы','Мимика и деформации','—'],['Drivers','Драйверы','Одно свойство управляет другим','Ctrl+D на поле'],['Rigify','Генератор ригов','Готовые управляющие риги','Add-on']],
+err:['Добавление вершин после Shape Keys усложняет правку.','Pole Target нужен, чтобы колено не крутилось.'],
+v:[['pkuOs_VA_y4','Арматура и IK ног (2.81)','EN']],
+hw:'Дайте персонажу 3 эмоции и IK-ноги. Сделайте, чтобы он поднял предмет.',
+check:['Эмоции читаются','Стопы не скользят','Использован хотя бы один constraint'],
+plus:'Драйвер: поворот рычага включает свет.',
+q:[['Чем удобен IK?',['Двигаешь конец цепи, остальное следует','Красит кости','Уменьшает полигоны'],'Позиции суставов вычисляются автоматически.']]});
+
+L('b7','Grease Pencil: 2D в 3D',45,{
+why:'Grease Pencil позволяет рисовать линиями прямо в 3D: 2D-анимация, раскадровки, эффекты, стилизованные контуры.',
+how:['Создайте файл 2D Animation.','В Draw Mode рисуйте, F меняет размер.','Каждый новый кадр — новый рисунок.','Onion Skin показывает соседние кадры.','Line Art автоматически обводит 3D-модель.'],
+tools:[['Draw / Erase / Fill','Рисование, ластик, заливка','Основа рисунка','—'],['Layers','Слои','Линии и цвет раздельно','—'],['Onion Skin','Калька','Видно соседние кадры','—'],['Line Art','Авто-контур','Мультяшный вид 3D','Shift+A'],['Sculpt strokes','Правка штрихов','Двигать нарисованное','—']],
+err:['Следите за плоскостью рисования, иначе штрихи уйдут вглубь.','Мышью рисовать труднее: используйте формы и редактирование точек.'],
+v:[['fVIwDQJ6Quo','Старт в Grease Pencil','EN']],
+hw:'Нарисуйте 2D-эффект (искры, дым, сердечки) поверх 3D-сцены.',
+check:['Есть минимум 2 слоя','Покадровое движение','Совмещено с 3D'],
+plus:'Мини-раскадровка из 6 кадров для будущего ролика.',
+q:[['Что показывает Onion Skin?',['Соседние кадры полупрозрачно','Сетку','Нормали'],'Это помогает рисовать движение.']]});
+
+L('b7','Video Sequencer: монтаж ролика',40,{
+why:'Встроенный монтажный редактор склеивает кадры, добавляет звук, титры и переходы — можно выпустить ролик, не выходя из Blender.',
+how:['Новый файл → Video Editing.','Shift+A добавляет видео, картинки, звук.','K режет клип в позиции курсора.','G двигает клипы.','Output → формат FFmpeg Video, контейнер MPEG-4, кодек H.264, затем Ctrl+F12.'],
+tools:[['Add Strip','Добавить клип','Материал на таймлайне','Shift+A'],['Split','Разрезать','Монтажная склейка','K'],['Cross','Переход','Плавная смена','Add → Transition'],['Text strip','Титры','Надписи','Shift+A'],['Movie Tracking','Трекинг камеры','Совмещение 3D с реальным видео','редактор Movie Clip']],
+err:['Совместите fps проекта и исходного видео.','Сначала PNG-кадры, потом сборка в MP4.'],
+v:[['XKqdmHRGnjI','Монтаж в Blender с нуля','EN'],['0CaeKt9p24k','Знакомство с Video Sequence Editor','EN']],s:'Blender video sequencer editing and motion tracking tutorial',
+hw:'Смонтируйте 15-секундный ролик из своих анимаций с музыкой и титрами.',
+check:['Есть звук','Минимум 3 склейки','Экспортирован MP4'],
+plus:'Вставьте 3D-предмет в видео со своего телефона через трекинг.',
+q:[['Какая клавиша режет клип в Sequencer?',['K','X','M'],'K разрезает выбранный клип.']]});
+
+L('b8','Geometry Nodes: основы',60,{
+why:'Geometry Nodes — процедурное моделирование: вы строите «рецепт», а геометрия создаётся автоматически и меняется параметрами. Россыпи, заборы, здания, растения.',
+how:['Откройте Geometry Nodes и нажмите New.','Данные идут от Group Input к Group Output.','Distribute Points on Faces + Instance on Points разбрасывают объекты.','Random Value разнообразит масштаб и поворот.','Выведите параметры в модификатор через пустой разъём Group Input.'],
+tools:[['Distribute Points','Точки на поверхности','Основа россыпей','—'],['Instance on Points','Копии в точках','Лёгкие повторения','—'],['Set Position','Смещение точек','Деформация','—'],['Random Value','Случайность','Разнообразие','—'],['Join Geometry','Объединение','Несколько веток','—'],['Realize Instances','Сделать реальными','Для редактирования','—']],
+err:['Примените масштаб объекта, иначе копии исказятся.','Следите за цветом разъёмов: он обозначает тип данных.'],
+v:[['188IeRY-ch0','Geometry Nodes для начинающих (Ryan King Art)','EN']],
+hw:'Сделайте генератор лужайки, книжной полки или звёздного неба.',
+check:['Есть 3 управляющих параметра','Есть случайность','Результат меняется без переделки'],
+plus:'Анимируйте параметр так, чтобы объекты «вырастали».',
+q:[['Что делает Instance on Points?',['Ставит копии объекта в точки','Удаляет точки','Рисует текстуру'],'Это базовый узел россыпей.']]});
+
+L('b8','Geometry Nodes: поля и инструменты',60,{
+why:'Поля (fields) вычисляют значение для каждой точки отдельно. С ними и с кривыми можно строить настоящие процедурные инструменты.',
+how:['Position + Math управляют формой по формуле.','Curve to Mesh превращает кривую и профиль в трубу.','Proximity убирает траву под дорожкой.','Repeat и Simulation зоны повторяют действия по шагам.','Сохраните нод-группу как ассет.'],
+tools:[['Fields','Поля','Значения для каждой точки','—'],['Curve to Mesh','Кривая в меш','Провода, перила','—'],['Geometry Proximity','Близость','Маски по расстоянию','—'],['Simulation Zone','Симуляция в нодах','Эффекты во времени','—'],['Repeat Zone','Повторение','Циклы','—'],['Viewer','Просмотр','Отладка данных','Ctrl+Shift+клик']],
+err:['Instances и меш — разные типы данных.','Проверяйте результат Spreadsheet-редактором.'],
+v:[['tWvgHbZXCtA','Geometry Nodes с нуля: серия из 6 частей','EN']],
+hw:'Создайте инструмент «забор по кривой» или «дорожка с камнями».',
+check:['Работает с любой кривой','Параметры подписаны','Сохранён как ассет'],
+plus:'Генератор зданий с этажностью.',
+q:[['Что такое поле?',['Значение, вычисляемое для каждого элемента','Название сцены','Тип света'],'Поле считается по точкам, рёбрам или граням.']]});
+
+L('b8','Физика: ткань, твёрдые и мягкие тела',55,{
+why:'Симуляции считают физику за вас: скатерть ложится складками, кубики падают, желе дрожит.',
+how:['Physics Properties → Cloth на плоскости с разрезами.','Столу добавьте Collision.','Rigid Body: Active падает, Passive стоит.','Pin Group закрепляет часть ткани.','Нажмите Bake, чтобы зафиксировать расчёт.'],
+tools:[['Cloth','Ткань','Скатерти, шторы, одежда','Physics'],['Collision','Препятствие','Взаимодействие','Physics'],['Rigid Body','Твёрдое тело','Падения и разрушения','Physics'],['Soft Body','Мягкое тело','Желе','Physics'],['Force Fields','Силовые поля','Ветер, турбулентность','Shift+A'],['Cloth Brush','Кисть ткани','Складки в скульпте','—']],
+err:['Неприменённый масштаб — главная причина странной физики.','Начинайте проигрывание с первого кадра.'],
+v:[['k4czh0x31xk','Настройки Cloth (старый интерфейс, принципы те же)','EN']],s:'Blender 5 cloth rigid body simulation beginner tutorial',
+hw:'Накройте стол скатертью, повесьте штору на ветру и обрушьте пирамиду.',
+check:['Ткань не проходит сквозь стол','Симуляция запечена','Есть силовое поле'],
+plus:'Сшейте подушку с давлением (Pressure).',
+q:[['Какой тип Rigid Body нужен полу?',['Passive','Active','Cloth'],'Passive участвует в столкновениях и не падает.']]});
+
+L('b8','Частицы, дым, огонь и вода',60,{
+why:'Particle System разбрасывает и выпускает объекты, Mantaflow считает дым, огонь и жидкость.',
+how:['Выделите объект → Object → Quick Effects → Quick Smoke или Quick Liquid.','Domain задаёт границы, Flow — источник, Effector — препятствие.','Начните с низкого Resolution.','Запекайте в отдельную папку.','Particles: Emission, время жизни и объект-инстанс.'],
+tools:[['Particles Emitter','Эмиттер частиц','Дождь, искры, конфетти','Physics'],['Fluid Domain','Домен','Область расчёта','Physics'],['Gas Flow','Дым и огонь','Источник','Physics'],['Liquid Flow','Жидкость','Вода, мёд','Physics'],['Principled Volume','Объёмный шейдер','Вид дыма и тумана','Shader']],
+err:['Высокое разрешение сразу = часы ожидания.','Объём без материала не виден на рендере.'],
+v:[['2oivpTS5Azs','Симуляция дыма для начинающих','EN']],
+hw:'Сделайте чашку с паром или свечу, плюс заливку жидкости в стакан.',
+check:['Выглядит правдоподобно','Кэш запечён','Отрендерен ролик 2–3 секунды'],
+plus:'Конфетти-взрыв через частицы.',
+q:[['Что такое Domain?',['Область, внутри которой считается симуляция','Камера','Материал'],'За пределами домена симуляции нет.']]});
+
+L('b9','Ассеты для игр и экспорт',50,{
+why:'Игровая модель должна быть лёгкой, с правильным Origin, масштабом, UV и запечёнными картами.',
+how:['Проверьте полигоны в Statistics.','Примените трансформации, поставьте Origin в основание.','Запеките текстуры.','File → Export → glTF 2.0 или FBX, включите Selected Objects.','Проверьте файл, импортировав его в новую сцену.'],
+tools:[['glTF 2.0','Формат для веба и движков','Модель, материалы, анимация','Export'],['FBX','Обменный формат','Unity, Unreal','Export'],['LOD / Decimate','Уровни детализации','Оптимизация','модификатор'],['Texel density','Плотность текстуры','Одинаковая чёткость','UV'],['Pack Resources','Упаковка файлов','Текстуры внутри .blend','File → External Data']],
+err:['Процедурные ноды не экспортируются — запекайте.','Проверьте нормали перед экспортом.'],
+v:[['e2mJov0SEnA','Экспорт между glTF и FBX','EN']],s:'Blender game asset export glTF FBX tutorial',
+hw:'Подготовьте набор из 3 игровых предметов в одном стиле и экспортируйте.',
+check:['Имена и Origin в порядке','Каждый предмет с текстурой','Импорт проходит без ошибок'],
+plus:'Добавьте анимацию открытия сундука в glTF.',
+q:[['Что сделать с процедурным материалом перед экспортом?',['Запечь в картинки','Удалить UV','Ничего'],'Движки не читают ноды Blender.']]});
+
+L('b9','Подготовка к 3D-печати',45,{
+why:'Принтеру нужна замкнутая модель с реальными размерами и толщиной стенок.',
+how:['Scene → Units: Metric, миллиметры, Unit Scale 0.001.','Из Get Extensions установите 3D Print Toolbox.','Check All покажет незамкнутость и тонкие стенки.','Объедините части (Boolean Union или Voxel Remesh).','Экспортируйте STL или 3MF и проверьте в слайсере.'],
+tools:[['3D Print Toolbox','Проверка модели','Ошибки печати','Extensions'],['Make Manifold','Закрытие дыр','Замкнутый меш','Toolbox'],['STL Export','Экспорт','Файл для слайсера','File → Export'],['Measure','Измерение','Контроль размеров','панель T']],
+err:['Стенки тоньше сопла не напечатаются.','Свесы больше ~45° потребуют поддержек.'],
+v:[['iqZgZ9cfdNs','Полезные расширения для 3D-печати','EN']],s:'Blender 3D printing prepare model STL tutorial',
+hw:'Спроектируйте брелок, подставку для телефона или фигурку под печать.',
+check:['Проверка без ошибок','Размеры в мм','Модель открывается в слайсере'],
+plus:'Сделайте коробку с крышкой с зазором 0,2–0,3 мм.',
+q:[['Что значит manifold?',['Замкнутый меш без дыр','Цветная модель','Анимированная модель'],'У такой модели есть однозначный объём.']]});
+
+L('b9','Финальный проект',240,{
+why:'Это экзамен самостоятельности: от идеи до готового ролика или рендера без пошагового повторения.',
+how:['Напишите идею в одном предложении и соберите референсы.','Составьте список объектов и инструментов для каждого.','Блокинг → модели → материалы → свет → анимация → рендер.','Показывайте промежуточные версии и собирайте отзывы.','Сделайте обложку и breakdown (сетка, материалы, финал).'],
+tools:[['Viewport Render','Быстрый черновик','Проверка анимации','меню View'],['Save Incremental','Версии файла','Страховка','Ctrl+Alt+S'],['Wireframe breakdown','Показ сетки','Для портфолио','Overlays']],
+err:['Слишком большой замысел: ограничьте сцену.','Доведите до конца, даже если не идеально.'],
+v:[],
+hw:'Создайте собственную сцену с персонажем или предметом в интерьере и анимацией 5–10 секунд.',
+check:['Идея, модели и свет ваши','Есть материалы и анимация','Готовы рендер и breakdown'],
+plus:'Опубликуйте работу и напишите, чему научились.',
+q:[['Что помогает не потерять работу?',['Сохранять версии','Не сохранять до конца','Удалять референсы'],'Ctrl+Alt+S сохраняет следующую версию.']]});
+
+/* ---------- hotkeys: [keys, action] ---------- */
+const KEYS=[
+['Навигация и вид',[['СКМ','Вращать вид'],['Shift+СКМ','Двигать вид'],['Колесо','Приближать'],['Numpad 1 / 3 / 7','Спереди / справа / сверху'],['Ctrl+Numpad 1 / 3 / 7','Сзади / слева / снизу'],['Numpad 0','Вид из камеры'],['Numpad 5','Перспектива / ортография'],['Numpad .','Фокус на выделенном'],['Numpad /','Изолировать объект'],['Home','Показать всё'],['~','Круговое меню видов'],['Z','Меню режимов отображения'],['Alt+Z','X-Ray'],['T / N','Панели инструментов и свойств'],['Ctrl+Space','Область на весь экран'],['Shift+~','Полёт по сцене (Walk)']]],
+['Основные действия',[['G / R / S','Двигать / вращать / масштабировать'],['X / Y / Z после G, R, S','Ограничить осью'],['Shift+X / Y / Z','Исключить ось'],['Shift+A','Добавить'],['X или Delete','Удалить'],['Shift+D / Alt+D','Копия / связанная копия'],['Ctrl+Z / Ctrl+Shift+Z','Отменить / вернуть'],['F9','Параметры последнего действия'],['Shift+R','Повторить действие'],['F3','Поиск команд'],['F2','Переименовать'],['Q','Быстрое меню Quick Favorites'],['Ctrl+S','Сохранить'],['Ctrl+Alt+S','Сохранить новую версию']]],
+['Выделение',[['A / Alt+A','Выделить всё / снять'],['B / C','Рамка / кисть'],['Ctrl+I','Инвертировать'],['H / Alt+H','Скрыть / показать'],['Shift+H','Скрыть остальное'],['Shift+G','Выделить похожее'],['Alt+клик','Петля'],['Ctrl+Alt+клик','Кольцо рёбер'],['L / Ctrl+L','Связанное'],['Ctrl+Numpad + / −','Расширить / сузить']]],
+['Объекты и порядок',[['Tab','Object / Edit Mode'],['Ctrl+Tab','Меню режимов'],['Ctrl+J','Объединить'],['Ctrl+P / Alt+P','Связать с родителем / снять'],['M','Переместить в коллекцию'],['Ctrl+A','Применить трансформации'],['Alt+G / R / S','Сбросить положение / поворот / масштаб'],['Shift+S','Меню курсора и привязки'],['Shift+C','Курсор в центр'],['. / ,','Pivot / ориентация осей'],['Shift+Tab','Вкл/выкл привязку'],['Ctrl+L','Связать данные']]],
+['Edit Mode',[['1 / 2 / 3','Вершины / рёбра / грани'],['E / Alt+E','Выдавить / варианты'],['I','Inset'],['Ctrl+B','Фаска'],['Ctrl+R','Loop Cut'],['K','Нож'],['F','Создать грань'],['J','Соединить вершины'],['M','Слить вершины'],['G G','Скольжение по ребру'],['P','Разделить объект'],['V','Разорвать'],['O','Пропорциональное редактирование'],['Shift+N','Пересчитать нормали'],['Ctrl+X','Dissolve'],['Alt+S','Раздуть по нормалям'],['U','Меню развёртки'],['Ctrl+E / Ctrl+F / Ctrl+V','Меню рёбер / граней / вершин']]],
+['Sculpt и Paint',[['F / Shift+F','Размер / сила кисти'],['Ctrl+мазок','Обратное действие'],['Shift+мазок','Сглаживание'],['R / Ctrl+R','Размер вокселя / Remesh'],['M / Alt+M','Кисть маски / очистить маску'],['Ctrl+I','Инвертировать маску']]],
+['Ноды и материалы',[['Shift+A','Добавить нод'],['Ctrl+ПКМ','Разрезать связи'],['M','Отключить нод (mute)'],['Ctrl+J','Объединить в рамку'],['Ctrl+G','Создать группу'],['Ctrl+Shift+клик','Preview нода (Node Wrangler)'],['Ctrl+T','Mapping (Node Wrangler)'],['Ctrl+Shift+T','PBR-набор (Node Wrangler)']]],
+['Анимация и рендер',[['I / Alt+I','Поставить / удалить ключ'],['Space','Проиграть'],['← / →','Кадр назад / вперёд'],['↑ / ↓','Следующий / предыдущий ключ'],['T','Интерполяция'],['V','Тип ручек'],['F12 / Ctrl+F12','Рендер кадра / анимации'],['Ctrl+B (в камере)','Область рендера']]]];
+
+/* ---------- life hacks ---------- */
+const HACKS=[
+['Скорость',[
+['Точные числа и формулы','В любое поле можно ввести выражение: 3/4, 2*pi. Во время G, R, S просто печатайте число.'],
+['Одно значение сразу для всех','Выделите несколько объектов и меняйте поле, удерживая Alt, — изменятся все.'],
+['Своё быстрое меню','ПКМ по любой команде → Add to Quick Favorites. Вызывается клавишей Q.'],
+['Повтор последнего','Shift+R повторяет действие: Shift+D, сдвиг, затем Shift+R — ровный ряд.'],
+['Копирование значения','Наведите курсор на поле и нажмите Ctrl+C, на другом поле Ctrl+V.'],
+['Сброс поля','Backspace при наведении возвращает значение по умолчанию.']]],
+['Моделирование',[
+['Масштаб прежде всего','Странная фаска, толщина или физика? Сначала Ctrl+A → Scale.'],
+['Выровнять вершины','S Z 0 делает выделенное идеально плоским по Z (так же X и Y).'],
+['Круг из выделения','Расширение LoopTools → Circle превращает выделение в ровный круг.'],
+['Копии по кругу','Shift+D, затем R, угол, и Shift+R сколько нужно раз. Центр — 3D Cursor.'],
+['Симметрия без боли','Mirror + Clipping: половина работы, никаких щелей по центру.'],
+['Проверка сетки','Overlays → Face Orientation и Statistics перед сдачей модели.']]],
+['Материалы и свет',[
+['Скопировать материал','Выделите объекты, активным — донор, Ctrl+L → Link Materials.'],
+['HDRI за минуту','World → Environment Texture. Бесплатные панорамы есть на Poly Haven.'],
+['Бесплатные текстуры','Poly Haven и ambientCG дают материалы под лицензией CC0.'],
+['Не чистые цвета','Чуть сероватые белый и чёрный выглядят правдоподобнее.'],
+['Быстрый превью-рендер','Render Region (Ctrl+B в виде камеры) считает только нужный кусок.']]],
+['Производительность',[
+['Связанные копии','Alt+D вместо Shift+D экономит память на повторах.'],
+['Simplify','Render Properties → Simplify временно уменьшает подразделения.'],
+['Скрывайте тяжёлое','Отключайте в вьюпорте модификаторы и коллекции, которые сейчас не нужны.'],
+['Очистка мусора','File → Clean Up → Purge Unused Data уменьшает файл.']]],
+['Спасение работы',[
+['Автосохранения','File → Recover → Auto Save вернёт работу после сбоя.'],
+['Прошлая версия','Файл .blend1 рядом с проектом — предыдущее сохранение. Переименуйте в .blend.'],
+['Пропали текстуры','Розовый цвет = файл не найден. File → External Data → Find Missing Files.'],
+['Объект не двигается','Проверьте замки в панели N, constraints и анимацию на объекте.'],
+['Не выделяется или не видно','Alt+H, Local View (Numpad /) и значки в Outliner.'],
+['Обрезается при приближении','View → Clip Start/End в панели N. Или Numpad . для фокуса.']]],
+['Как учиться',[
+['Правило трёх','После видео повторите приём 3 раза на разных предметах без подсказок.'],
+['Сначала подумайте','Перед домашкой запишите, какие инструменты понадобятся и почему.'],
+['Таймер 25 минут','Короткие регулярные сессии лучше редких марафонов.'],
+['Дневник','В заметках к уроку фиксируйте ошибку и решение — это ваш личный справочник.']]]];
+
+/* extra challenges: random practice */
+const CHALLENGES=['Смоделируйте предмет, который лежит слева от вас, за 20 минут.','Сделайте чашку, не используя Spin.','Сделайте ту же чашку только через Spin.','Соберите сцену из 5 предметов только модификаторами.','Придумайте лампу с кривыми и свечением.','Сделайте low-poly остров.','Смоделируйте пончик по памяти и придумайте свою начинку.','Сделайте замок из одного куба.','Анимируйте предмет с характером: «грустный» чайник.','Создайте 3 материала по фото из галереи телефона.','Слепите морское существо за 30 минут.','Сделайте миниатюрную комнату в изометрии.'];
+
+const KEY='blenderPath.v1';
+const blank=()=>({theme:'sage',done:{},steps:{},checks:{},notes:{},quiz:{},fav:{},days:{},last:null});
+let S=blank(), storageOK=true;
+try{S=Object.assign(blank(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){storageOK=false}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){storageOK=false}}
+const $=s=>document.querySelector(s), app=$('#app');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const today=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+
+/* icons */
+const IC={
+home:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',
+course:'<path d="M12 6c-2-1.500-5-2-8-1.500v14c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500v-14c-3-.5-6 0-8 1.500zv14"/>',
+keys:'<rect x="3" y="6" width="18" height="12" rx="3"/><path d="M7 10h.01M11 10h.01M15 10h.01M8 14h8"/>',
+hack:'<path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.500 11c.5.5.5 1 .5 1h6s0-.5.5-1A6 6 0 0012 3z"/>',
+me:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.500 19c1-3 10-3 11 0"/>',
+back:'<path d="M15 5l-7 7 7 7"/>',next:'<path d="M9 5l7 7-7 7"/>',
+fire:'<path d="M12 3c1 4 6 6 6 11a6 6 0 01-12 0c0-3 2-4 3-6 0 2 1 3 2 3 1-2 0-5 1-8z"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+star:'<path d="M12 3l2.700 5.700 6.300.8-4.600 4.300 1.200 6.200-5.600-3.100L6.400 20l1.200-6.200L3 9.500l6.300-.8z"/>',
+ok:'<path d="M5 12l5 5 9-10"/>'};
+const icon=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
+
+/* line illustrations for blocks */
+function art(k){const a={
+cube:'<path d="M50 14l32 18v36L50 86 18 68V32z M18 32l32 18 32-18 M50 50v36"/>',
+extrude:'<path d="M22 54l28 14 28-14-28-14z M22 54v18l28 14 28-14V54 M50 68v18"/><path d="M50 52V12m-8 9l8-9 8 9"/>',
+array:'<rect x="12" y="52" width="22" height="22" rx="3"/><rect x="39" y="39" width="22" height="22" rx="3"/><rect x="66" y="26" width="22" height="22" rx="3"/>',
+sphere:'<circle cx="50" cy="50" r="34"/><ellipse cx="50" cy="50" rx="14" ry="34"/><ellipse cx="50" cy="50" rx="34" ry="12"/>',
+light:'<circle cx="50" cy="40" r="17"/><path d="M50 8v8M18 40h8M74 40h8M27 17l6 6M73 17l-6 6M34 72h32M40 82h20"/>',
+blob:'<path d="M50 14c22 0 34 16 32 34s-14 14-18 26-30 18-40 2-12-24-4-40 14-22 30-22z"/><path d="M34 44q8-8 16 0M56 52q8-6 14 0"/>',
+motion:'<path d="M10 76C28 20 44 20 52 70c6-34 20-38 28-8"/><circle cx="82" cy="70" r="9"/><circle cx="10" cy="76" r="4"/>',
+nodes:'<rect x="10" y="22" width="28" height="20" rx="5"/><rect x="62" y="40" width="28" height="22" rx="5"/><rect x="14" y="64" width="28" height="18" rx="5"/><path d="M38 32c14 0 10 16 24 16M42 73c12 0 8-18 20-18"/>',
+flag:'<path d="M26 88V14m0 4h46l-10 15 10 15H26"/>'};
+return `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${a[k]}</svg>`}
+
+/* ---------- progress ---------- */
+const stepsOf=id=>S.steps[id]||{};
+const lessonPct=l=>{if(S.done[l.id])return 100;const s=stepsOf(l.id);return ['read','video','hw','quiz'].filter(k=>s[k]).length*25};
+const blockLessons=id=>LESSONS.filter(l=>l.b===id);
+const pctOf=list=>list.length?Math.round(list.filter(l=>S.done[l.id]).length/list.length*100):0;
+const doneCount=()=>LESSONS.filter(l=>S.done[l.id]).length;
+const xp=()=>LESSONS.reduce((n,l)=>{const s=stepsOf(l.id);return n+(s.read?15:0)+(s.video?15:0)+(s.hw?50:0)+(s.quiz?20:0)},0);
+const RANKS=[[0,'Новичок'],[300,'Ученица куба'],[800,'Моделлер'],[1600,'Художник сцены'],[2600,'3D-мастерица'],[3800,'Повелительница полигонов'],[5000,'Blender-гуру']];
+const rank=()=>{let i=0;RANKS.forEach((r,n)=>{if(xp()>=r[0])i=n});return{n:i+1,name:RANKS[i][1],from:RANKS[i][0],to:RANKS[i+1]?RANKS[i+1][0]:null}};
+function streak(){let d=new Date(),n=0;if(!S.days[today(d)])d.setDate(d.getDate()-1);while(S.days[today(d)]){n++;d.setDate(d.getDate()-1)}return n}
+const nextLesson=()=>{const last=LESSONS.find(l=>l.id===S.last);if(last&&!S.done[last.id])return last;return LESSONS.find(l=>!S.done[l.id])||LESSONS[LESSONS.length-1]};
+const allTools=()=>{const m=[];LESSONS.forEach(l=>l.tools.forEach(t=>m.push({t,l})));return m};
+const toolsLearned=()=>allTools().filter(x=>S.done[x.l.id]).length;
+const hwCount=()=>LESSONS.filter(l=>stepsOf(l.id).hw).length;
+const ACH=[
+['🌱','Первый росток','Завершить 1 урок',()=>doneCount()>=1],
+['✍️','Практик','Сдать 5 домашек',()=>hwCount()>=5],
+['🛠','20 инструментов','Освоить 20 инструментов',()=>toolsLearned()>=20],
+['🧰','100 инструментов','Освоить 100 инструментов',()=>toolsLearned()>=100],
+['🔥','Три дня подряд','Серия 3 дня',()=>streak()>=3],
+['🌟','Неделя подряд','Серия 7 дней',()=>streak()>=7],
+['🎯','Знаток','20 верных мини-тестов',()=>LESSONS.filter(l=>stepsOf(l.id).quiz).length>=20],
+...BLOCKS.map((b,i)=>[['🧊','📐','🧩','🎨','💡','🗿','🎬','🌀','🏁'][i],b.t,'Закрыть блок '+(i+1),()=>pctOf(blockLessons(b.id))===100]),
+['👑','Весь путь','Пройти весь курс',()=>doneCount()===LESSONS.length]];
+const unlocked=()=>ACH.filter(a=>a[3]()).map(a=>a[1]);
+let toastT;
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2800)}
+function change(fn){const before=unlocked(),r=rank().n;fn();save();const fresh=unlocked().filter(x=>!before.includes(x));if(fresh.length)toast('Новое достижение: '+fresh[0]);else if(rank().n>r)toast('Новое звание: '+rank().name)}
+function mark(id,k,v){change(()=>{const s=S.steps[id]=S.steps[id]||{};if(v){s[k]=1;S.days[today()]=1}else delete s[k];if(s.read&&s.video&&s.hw&&s.quiz)S.done[id]=1;else delete S.done[id]})}
+
+/* ---------- components ---------- */
+const ring=(p,size,label)=>{const r=size/2-5,c=2*Math.PI*r;return `<div class="ring" style="width:${size}px;height:${size}px"><svg width="${size}" height="${size}"><circle cx="${size/2}" cy="${size/2}" r="${r}" stroke="#ffffff1a"/><circle class="val" cx="${size/2}" cy="${size/2}" r="${r}" stroke-dasharray="${c}" stroke-dashoffset="${c}" data-off="${c*(1-p/100)}"/></svg><b class="${size<60?'xs':''}">${label??p+'%'}</b></div>`};
+const bar=p=>`<div class="bar"><i data-w="${p}"></i></div>`;
+function animate(){requestAnimationFrame(()=>requestAnimationFrame(()=>{document.querySelectorAll('[data-off]').forEach(e=>e.style.strokeDashoffset=e.dataset.off);document.querySelectorAll('[data-w]').forEach(e=>e.style.width=e.dataset.w+'%')}))}
+const blockNo=id=>BLOCKS.findIndex(b=>b.id===id)+1;
+const lessonRow=l=>{const p=lessonPct(l),n=LESSONS.indexOf(l)+1;return `<a class="card tap row" href="#/lesson/${l.id}" style="text-decoration:none;color:inherit"><span class="num ${p===100?'done':p?'part':''}">${p===100?'✓':n}</span><span class="grow"><b class="disp">${esc(l.t)}</b><br><span class="xs mute">≈ ${l.min} мин · инструментов: ${l.tools.length}${p&&p<100?' · пройдено '+p+'%':''}</span></span>${icon('next')}</a>`};
+
+/* ---------- views ---------- */
+const V={};
+V.home=()=>{const l=nextLesson(),b=BLOCKS.find(x=>x.id===l.b),r=rank(),total=pctOf(LESSONS),st=stepsOf(l.id);
+const week=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return `<div style="text-align:center"><span class="num ${S.days[today(d)]?'done':''}" style="margin:0 auto">${d.getDate()}</span><span class="xs mute">${['вс','пн','вт','ср','чт','пт','сб'][d.getDay()]}</span></div>`}).join('');
+return `<header class="row sp"><div><span class="sm mute">Мой путь в 3D</span><h1>Blender Путь</h1></div>${ring(total,66)}</header>
+<div style="margin:18px 0 12px" class="card"><div class="row sp"><b class="disp">Уровень ${r.n} · ${r.name}</b><span class="sm acc">${xp()} XP</span></div><div style="margin:10px 0 6px">${bar(r.to?Math.round((xp()-r.from)/(r.to-r.from)*100):100)}</div><span class="xs mute">${r.to?'До следующего звания: '+(r.to-xp())+' XP':'Максимальное звание'}</span></div>
+<a class="card tap hero" href="#/lesson/${l.id}" style="color:inherit;text-decoration:none"><div class="art"><div class="float">${art(b.art)}</div></div><div class="body"><span class="xs mute">${S.last?'ПРОДОЛЖИТЬ':'НАЧАТЬ ОТСЮДА'}</span><h3 style="font-size:20px;margin:4px 0 10px">${esc(l.t)}</h3><span class="tag">Блок ${blockNo(b.id)}</span> <span class="tag line">${l.min} мин</span><hr style="border:0;border-top:1px solid var(--line);margin:14px 0"><div class="row">${ring(lessonPct(l),44,'')}<span class="sm grow">${['read','video','hw','quiz'].filter(k=>st[k]).length} из 4<br><span class="xs mute">шагов выполнено</span></span></div></div></a>
+<div class="card stats"><div><div class="dot">${icon('ok')}</div><b>${doneCount()}/${LESSONS.length}</b><div class="xs mute">уроки</div></div><div><div class="dot">${icon('star')}</div><b>${toolsLearned()}/${allTools().length}</b><div class="xs mute">инструменты</div></div><div><div class="dot">${icon('course')}</div><b>${hwCount()}</b><div class="xs mute">домашки</div></div><div><div class="dot">${icon('fire')}</div><b>${streak()}</b><div class="xs mute">дней подряд</div></div></div>
+<div><h2>Неделя</h2><div class="card row sp" style="gap:4px">${week}</div></div>
+<div><h2>Быстрая практика</h2><div class="card"><p id="chal">${CHALLENGES[new Date().getDate()%CHALLENGES.length]}</p><button class="btn" data-act="chal" style="margin-top:12px">Другое задание</button></div></div>
+<div class="card soft sm"><b>Как проходить урок:</b> прочитайте теорию → посмотрите видео и попробуйте каждый инструмент → сделайте домашку без подсказок → проверьте себя тестом.</div>`};
+
+let filter=0;
+V.course=()=>`<h1>Курс</h1><p class="mute sm" style="margin:6px 0 14px">${BLOCKS.length} блоков · ${LESSONS.length} урока · Blender 5.x · ≈ ${Math.round(LESSONS.reduce((n,l)=>n+l.min,0)/60)} часов занятий</p>
+<div class="chips">${['Все','База','Уверенность','Персонажи и движение','Мастерство'].map((n,i)=>`<button class="chip ${filter===i?'on':''}" data-act="filter" data-v="${i}">${n}</button>`).join('')}</div>
+<a class="btn" href="#/tools" style="margin-bottom:6px">Карта всех инструментов</a>
+${[1,2,3,4].filter(v=>!filter||filter===v).map(v=>`<section><h2>${LEVELS[v]}</h2>${BLOCKS.filter(b=>b.lvl===v).map(b=>{const ls=blockLessons(b.id),p=pctOf(ls);return `<a class="card tap row" href="#/block/${b.id}" style="color:inherit;text-decoration:none"><span class="thumb">${art(b.art)}</span><span class="grow"><b class="disp">${blockNo(b.id)}. ${b.t}</b><br><span class="xs mute">${b.d}</span><span style="display:block;margin:8px 0 3px">${bar(p)}</span><span class="xs acc">${ls.filter(l=>S.done[l.id]).length} из ${ls.length} уроков</span></span></a>`}).join('')}</section>`).join('')}`;
+
+const back=(href,label)=>`<div class="row" style="margin-bottom:14px"><a class="round" href="${href}" aria-label="Назад" style="color:inherit">${icon('back')}</a><span class="sm mute">${label}</span></div>`;
+V.block=id=>{const b=BLOCKS.find(x=>x.id===id)||BLOCKS[0],ls=blockLessons(b.id);return back('#/course',LEVELS[b.lvl])+`<div class="card row"><div class="grow"><h1 style="font-size:24px">${b.t}</h1><p class="sm mute">${b.d}</p></div>${ring(pctOf(ls),66)}</div>${ls.map(lessonRow).join('')}`};
+
+let tab='theory';
+const videoCard=([id,title,lang])=>`<div class="card"><button class="vid" data-act="play" data-v="${id}" aria-label="Смотреть: ${esc(title)}"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="play">▶</span></button><b class="sm">${esc(title)}</b><div class="row sp" style="margin-top:6px"><span class="tag line">${lang}</span><a class="sm" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">Открыть в YouTube ↗</a></div></div>`;
+const searchUrl=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
+const doneBtn=(l,k,label,doneLabel)=>{const on=stepsOf(l.id)[k];return `<button class="btn ${on?'mid':'fill'}" data-act="step" data-v="${k}" data-id="${l.id}">${on?'✓ '+doneLabel:label}</button>`};
+function lessonBody(l){
+if(tab==='theory')return `<div class="card"><h3>Зачем это нужно</h3><p style="margin-top:8px">${esc(l.why)}</p></div>
+<div class="card"><h3 style="margin-bottom:14px">Как пользоваться</h3><ol class="steps">${l.how.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>
+<div class="card"><h3>Инструменты урока</h3>${l.tools.map(t=>`<details><summary><span>${esc(t[0])} <span class="mute sm">· ${esc(t[1])}</span></span></summary><div class="sm">${esc(t[2])}${t[3]!=='—'?`<br><span class="mute">Вызов: </span><kbd>${esc(t[3])}</kbd>`:''}</div></details>`).join('')}</div>
+<div class="card"><span class="tag warn">Частые ошибки</span><ul style="padding:10px 0 0 18px" class="sm">${l.err.map(x=>`<li style="margin-bottom:6px">${esc(x)}</li>`).join('')}</ul></div>
+${doneBtn(l,'read','Теорию прочитала','Теория пройдена')}`;
+if(tab==='video'){const q=l.s||('Blender '+l.tools.slice(0,3).map(t=>t[0]).join(' ')+' tutorial');return `${l.v.map(videoCard).join('')}
+${l.v.length?'':`<div class="card"><p class="sm">${l.b==='b9'&&!l.s?'Это самостоятельный проект: видео для копирования здесь нет. Вернитесь к урокам по тем инструментам, которые вам нужны.':'Для этого урока нет закреплённого ролика. Откройте подборку по ссылке ниже и выберите свежее видео под вашу версию.'}</p></div>`}
+<a class="btn" href="${searchUrl(q)}" target="_blank" rel="noopener" style="margin-bottom:10px">Найти ещё видео на YouTube ↗</a>
+<p class="xs mute" style="margin-bottom:12px">Совет: включите субтитры и автоперевод. Если меню в старом ролике выглядит иначе, найдите команду через F3.</p>
+${doneBtn(l,'video',l.v.length||l.s?'Посмотрела и повторила':'Готова перейти к практике','Видео пройдено')}`}
+if(tab==='hw'){const c=S.checks[l.id]||{},all=l.check.every((_,i)=>c[i]),on=stepsOf(l.id).hw;return `<div class="card"><span class="tag">Самостоятельная работа</span><p style="margin-top:12px;font-size:16px">${esc(l.hw)}</p></div>
+<div class="card"><h3>Проверьте себя</h3>${l.check.map((x,i)=>`<button class="check ${c[i]?'on':''}" data-act="check" data-v="${i}" data-id="${l.id}" aria-pressed="${!!c[i]}"><span class="box"></span><span>${esc(x)}</span></button>`).join('')}</div>
+<div class="card soft"><span class="tag line">Со звёздочкой</span><p class="sm" style="margin-top:8px">${esc(l.plus)}</p></div>
+<label class="sm mute" for="note">Мои заметки: что получилось, где застряла</label><textarea id="note" data-id="${l.id}" placeholder="Например: забыла применить Scale…">${esc(S.notes[l.id]||'')}</textarea>
+<div style="margin-top:10px">${all||on?doneBtn(l,'hw','Сдать домашку (+50 XP)','Домашка сдана'):'<button class="btn" disabled style="opacity:.55">Отметьте все пункты проверки</button>'}</div>`}
+return l.q.map((q,qi)=>{const picked=S.quiz[l.id+'_'+qi],order=q[1].map((_,i)=>(i+LESSONS.indexOf(l)+qi)%q[1].length);return `<div class="card"><h3>${esc(q[0])}</h3>${order.map(i=>`<button class="opt ${picked===i?(i===0?'ok':'no'):''}" data-act="quiz" data-id="${l.id}" data-q="${qi}" data-v="${i}">${esc(q[1][i])}</button>`).join('')}${picked===0?`<p class="sm acc" style="margin-top:12px">Верно. ${esc(q[2])}</p>`:picked>0?'<p class="sm" style="margin-top:12px;color:var(--warn)">Пока нет. Попробуйте ещё раз.</p>':''}</div>`}).join('')}
+V.lesson=id=>{const l=LESSONS.find(x=>x.id===id)||LESSONS[0],i=LESSONS.indexOf(l),b=BLOCKS.find(x=>x.id===l.b),s=stepsOf(l.id);S.last=l.id;save();
+return back('#/block/'+b.id,`Блок ${blockNo(b.id)} · урок ${i+1} из ${LESSONS.length}`)+
+`<div class="card row"><div class="grow"><h1 style="font-size:23px">${esc(l.t)}</h1><span class="xs mute">≈ ${l.min} мин · до 100 XP</span></div>${ring(lessonPct(l),60)}</div>
+<div class="seg" role="tablist">${[['theory','Теория','read'],['video','Видео','video'],['hw','Домашка','hw'],['quiz','Тест','quiz']].map(t=>`<button role="tab" aria-selected="${tab===t[0]}" class="${tab===t[0]?'on':''}" data-act="tab" data-v="${t[0]}">${s[t[2]]?'✓ ':''}${t[1]}</button>`).join('')}</div>
+<div class="view">${lessonBody(l)}</div>
+${S.done[l.id]?'<div class="card soft" style="margin-top:14px;text-align:center"><b class="disp">Урок пройден 🌿</b></div>':''}
+<div class="grid2" style="margin-top:14px">${i?`<a class="btn" href="#/lesson/${LESSONS[i-1].id}">← Назад</a>`:'<span></span>'}${LESSONS[i+1]?`<a class="btn" href="#/lesson/${LESSONS[i+1].id}">Дальше →</a>`:''}</div>`};
+
+V.tools=()=>back('#/course','Курс')+`<h1>Все инструменты</h1><p class="sm mute" style="margin:6px 0 14px">Освоено ${toolsLearned()} из ${allTools().length}. Инструмент засчитывается после завершения урока.</p><input class="search" id="q" type="search" placeholder="Найти инструмент: bevel, шов…" aria-label="Поиск инструмента"><div id="list">${toolList('')}</div>`;
+function toolList(q){q=q.toLowerCase();let out='';BLOCKS.forEach(b=>{const items=allTools().filter(x=>x.l.b===b.id&&x.t.join(' ').toLowerCase().includes(q));if(!items.length)return;out+=`<h2>${b.t}</h2><div class="card">${items.map(x=>`<a class="row" href="#/lesson/${x.l.id}" style="padding:9px 0;color:inherit;text-decoration:none"><span class="box" style="${S.done[x.l.id]?'background:var(--acc);border-color:var(--acc)':''}"></span><span class="grow"><b class="sm">${esc(x.t[0])}</b><br><span class="xs mute">${esc(x.t[1])} · ${esc(x.t[2])}</span></span></a>`).join('')}</div>`});return out||'<p class="mute">Ничего не найдено. Попробуйте другое слово.</p>'}
+
+let keyCat=0,hackCat=0;
+const favId=(a,b)=>a+'|'+b;
+const star=id=>`<button class="star ${S.fav[id]?'on':''}" data-act="fav" data-v="${esc(id)}" aria-label="В избранное" aria-pressed="${!!S.fav[id]}">${S.fav[id]?'★':'☆'}</button>`;
+function keyList(q){q=q.toLowerCase().replace(/\s/g,'');let out='';KEYS.forEach(([cat,items],i)=>{if(!q&&keyCat>0&&keyCat!==i+1)return;const f=items.filter(k=>{const id=favId(cat,k[1]);if(q)return (k[0]+k[1]).toLowerCase().replace(/\s/g,'').includes(q);return keyCat===-1?S.fav[id]:true});if(f.length)out+=`<h2>${cat}</h2><div class="card">${f.map(k=>`<div class="krow"><kbd>${esc(k[0])}</kbd><span class="sm">${esc(k[1])}</span>${star(favId(cat,k[1]))}</div>`).join('')}</div>`});return out||`<p class="mute">${keyCat===-1&&!q?'Нажмите ☆ у клавиши, чтобы добавить её сюда.':'Ничего не найдено.'}</p>`}
+V.keys=()=>`<h1>Горячие клавиши</h1><p class="sm mute" style="margin:6px 0 14px">Windows, стандартная раскладка Blender. СКМ — средняя кнопка (колесо), ПКМ — правая.</p><input class="search" id="q" type="search" placeholder="Поиск: фаска или ctrl+b" aria-label="Поиск клавиш">
+<div class="chips">${chip('keycat',0,'Все',keyCat)}${chip('keycat',-1,'★ Мои',keyCat)}${KEYS.map((k,i)=>chip('keycat',i+1,k[0],keyCat)).join('')}</div><div id="list">${keyList('')}</div>
+<p class="xs mute">Клавиши работают при английской раскладке клавиатуры и когда курсор находится над нужной областью.</p>`;
+const chip=(act,v,label,cur)=>`<button class="chip ${cur===v?'on':''}" data-act="${act}" data-v="${v}">${label}</button>`;
+function hackList(q){q=q.toLowerCase();let out='';HACKS.forEach(([cat,items],i)=>{if(!q&&hackCat>0&&hackCat!==i+1)return;const f=items.filter(h=>{if(q)return (h[0]+h[1]).toLowerCase().includes(q);return hackCat===-1?S.fav[favId(cat,h[0])]:true});if(f.length)out+=`<h2>${cat}</h2><div class="card">${f.map(h=>`<div class="row" style="align-items:flex-start;gap:4px"><details class="grow" style="border:0"><summary><b class="sm">${esc(h[0])}</b></summary><div class="sm mute">${esc(h[1])}</div></details>${star(favId(cat,h[0]))}</div>`).join('')}</div>`});return out||`<p class="mute">${hackCat===-1&&!q?'Нажмите ☆ у совета, чтобы добавить его сюда.':'Ничего не найдено.'}</p>`}
+V.hacks=()=>`<h1>Лайфхаки</h1><p class="sm mute" style="margin:6px 0 14px">Приёмы, которые экономят время и нервы</p><input class="search" id="q" type="search" placeholder="Что случилось? Например: текстуры" aria-label="Поиск лайфхаков"><div class="chips">${chip('hackcat',0,'Все',hackCat)}${chip('hackcat',-1,'★ Мои',hackCat)}${HACKS.map((k,i)=>chip('hackcat',i+1,k[0],hackCat)).join('')}</div><div id="list">${hackList('')}</div>`;
+
+const THEMES=[['sage','Шалфей','#a3c2a0','#343c33'],['bordo','Бордо','#87404e','#33161d'],['ocean','Океан','#9fc9de','#1f2f3a'],['plum','Слива','#c6b2e4','#2e263a'],['clay','Терракота','#e6b99a','#3a2a22'],['graphite','Графит','#d9d6cf','#232427']];
+V.me=()=>{const r=rank(),got=unlocked(),heat=[...Array(56)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-55+i);return `<i class="${S.days[today(d)]?'on':''}" title="${today(d)}"></i>`}).join('');
+return `<h1>Профиль</h1><div class="card row" style="margin-top:14px">${ring(pctOf(LESSONS),90)}<div class="grow"><b class="disp">${r.name}</b><br><span class="sm mute">Уровень ${r.n} из ${RANKS.length} · ${xp()} XP</span></div></div>
+<div><h2>Цвет темы</h2><div class="themes">${THEMES.map(t=>`<button class="sw ${S.theme===t[0]?'on':''}" data-act="theme" data-v="${t[0]}" aria-pressed="${S.theme===t[0]}"><i style="background:linear-gradient(135deg,${t[2]} 50%,${t[3]} 50%)"></i>${t[1]}</button>`).join('')}</div></div>
+<div><h2>Навыки по блокам</h2><div class="card">${BLOCKS.map(b=>{const p=pctOf(blockLessons(b.id));return `<div style="padding:7px 0"><div class="row sp sm"><span>${b.t}</span><span class="acc">${p}%</span></div>${bar(p)}</div>`}).join('')}</div></div>
+<div><h2>Активность за 8 недель</h2><div class="card"><div class="heat">${heat}</div></div></div>
+<div><h2>Достижения ${got.length}/${ACH.length}</h2><div class="grid2">${ACH.map(a=>`<div class="card badge ${got.includes(a[1])?'':'lock'}"><div class="dot">${a[0]}</div><b class="sm">${a[1]}</b><div class="xs mute">${a[2]}</div></div>`).join('')}</div></div>
+<div><h2>Мои данные</h2><div class="card"><p class="sm mute" style="margin-bottom:12px">${storageOK?'Прогресс хранится только в этом браузере. Время от времени сохраняйте копию.':'Браузер не даёт сохранять прогресс (возможно, приватный режим). Сделайте копию перед закрытием.'}</p><button class="btn mid" data-act="export">Скопировать прогресс</button><textarea id="io" placeholder="Вставьте сюда сохранённую копию" style="margin:10px 0;min-height:70px" aria-label="Копия прогресса"></textarea><button class="btn" data-act="import">Восстановить из копии</button><button class="btn" data-act="reset" id="reset" style="margin-top:10px;color:var(--warn)">Сбросить прогресс</button></div></div>
+<div><h2>Установить на iPhone</h2><div class="card sm">Откройте ссылку в Safari → «Поделиться» → «На экран “Домой”». Значок на экране «Домой» может хранить прогресс отдельно от Safari, поэтому выберите один способ и пользуйтесь им.</div></div>`};
+
+/* ---------- router ---------- */
+const NAV=[['home','Главная','home'],['course','Курс','course'],['keys','Клавиши','keys'],['hacks','Лайфхаки','hack'],['me','Профиль','me']];
+$('#nav').innerHTML='<span class="pill"></span>'+NAV.map(n=>`<button data-go="${n[0]}">${icon(n[2])}${n[1]}</button>`).join('');
+$('#nav').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;if(route()[0]===b.dataset.go)scrollTo({top:0,behavior:'smooth'});else location.hash='#/'+b.dataset.go});
+function route(){const p=location.hash.replace(/^#\/?/,'').split('/');if(!V[p[0]])p[0]='home';return p}
+let prev='';
+function render(keep){const [name,arg]=route(),y=scrollY,path=name+'/'+arg;if(path!==prev){tab='theory';prev=path}
+app.innerHTML=`<div class="${keep?'':'view'}">${V[name](arg)}</div>`;
+if(keep)app.querySelectorAll('.view').forEach(v=>v.classList.remove('view'));
+const sec={block:'course',lesson:'course',tools:'course'}[name]||name,i=NAV.findIndex(n=>n[0]===sec);
+$('.pill').style.transform=`translateX(${i*100}%)`;
+document.querySelectorAll('#nav button').forEach((b,n)=>{b.classList.toggle('on',n===i);b.setAttribute('aria-current',n===i?'page':'false')});
+scrollTo(0,keep?y:0);animate()}
+addEventListener('hashchange',()=>render());
+
+function applyTheme(){document.documentElement.dataset.theme=S.theme;const c=THEMES.find(t=>t[0]===S.theme)||THEMES[0];$('meta[name=theme-color]').content=c[3]}
+app.addEventListener('input',e=>{if(e.target.id==='note'){S.notes[e.target.dataset.id]=e.target.value;save()}
+if(e.target.id==='q'){const f={tools:toolList,keys:keyList,hacks:hackList}[route()[0]];$('#list').innerHTML=f(e.target.value.trim())}});
+app.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;const {act,v,id}=el.dataset;
+if(act==='tab'){tab=v;render(true);const s=$('.seg'),view=s.nextElementSibling;view.classList.add('view');animate();return}
+if(act==='filter'){filter=+v;render(true);return}
+if(act==='keycat'||act==='hackcat'){if(act==='keycat')keyCat=+v;else hackCat=+v;const x=$('.chips').scrollLeft;render(true);$('.chips').scrollLeft=x;return}
+if(act==='fav'){if(S.fav[v])delete S.fav[v];else S.fav[v]=1;save();const on=!!S.fav[v];el.classList.toggle('on',on);el.textContent=on?'★':'☆';el.setAttribute('aria-pressed',on);return}
+if(act==='play'){if(location.protocol==='file:'){open('https://www.youtube.com/watch?v='+v,'_blank');return}
+el.outerHTML=`<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${v}?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="Видеоурок"></iframe></div>`;return}
+if(act==='step'){mark(id,v,!stepsOf(id)[v]);render(true);return}
+if(act==='check'){const c=S.checks[id]=S.checks[id]||{};c[v]=!c[v];save();if(!c[v]&&stepsOf(id).hw)mark(id,'hw',false);render(true);return}
+if(act==='quiz'){const l=LESSONS.find(x=>x.id===id);S.quiz[id+'_'+el.dataset.q]=+v;save();if(l.q.every((_,i)=>S.quiz[id+'_'+i]===0))mark(id,'quiz',true);render(true);return}
+if(act==='chal'){const p=$('#chal'),others=CHALLENGES.filter(c=>c!==p.textContent);p.textContent=others[Math.random()*others.length|0];p.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:350});return}
+if(act==='theme'){S.theme=v;save();applyTheme();render(true);return}
+if(act==='export'){const t=JSON.stringify(S);$('#io').value=t;$('#io').select();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Скопировано. Вставьте в Заметки.'),()=>toast('Скопируйте текст из поля вручную'));return}
+if(act==='import'){try{const d=JSON.parse($('#io').value);if(!d||typeof d.done!=='object')throw 0;const n=blank();for(const k in n)if(d[k]!==undefined&&typeof d[k]===typeof n[k])n[k]=d[k];if(d.last)n.last=String(d.last);S=n;save();applyTheme();render(true);toast('Прогресс восстановлен')}catch(x){toast('Это не похоже на копию прогресса')}return}
+if(act==='reset'){if(el.dataset.sure){const th=S.theme;S=blank();S.theme=th;save();render(true);toast('Прогресс сброшен')}else{el.dataset.sure=1;el.textContent='Нажмите ещё раз, чтобы стереть всё'}}});
+applyTheme();render();
+
+</script>
+</body>
+</html>
